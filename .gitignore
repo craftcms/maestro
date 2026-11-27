@@ -2,3 +2,4 @@
 .amp/portals/*
 .amp/in/
 build/
+.DS_Store
