@@ -142,7 +142,7 @@ The target repository must exist before the publish workflow can push to it.
 
 Don't run `demos:seed` or `demos/seed` before dumping, because it randomises news dates (and on Craft 5 adds fake Freeform submissions). `europa-6` has no third-party plugins: no Freeform, no SEOmatic. Keep it that way. Images in `Frontend/Europa/uploads` are at most 2560px wide and are committed.
 
-`europa-6` builds its Vite assets in CI from the `build` commands in `kits.json`, so `public/build` is never committed to Maestro. `europa-5` still commits Laravel Mix output in `web/assets/dist`. Their transforms are generated on demand and ignored.
+`europa-6` builds its Vite assets in CI from the `build` commands in `kits.json`, so `public/build` is never committed to Maestro. `europa-5` still commits Laravel Mix output in `web/assets/dist`. The image transforms the pages use are committed in each kit layer (`web/uploads` in `Craft5/Europa`, `public/uploads` in `Craft6/Europa`), so hosted demos show images on the first visit. After adding an image or changing a transform, render every page so Craft generates the missing transforms, then add them with `git add -f`.
 
 ## Craft 6
 
