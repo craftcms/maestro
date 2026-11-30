@@ -183,7 +183,7 @@ A demo such as Europa ships real content, so it installs from a database dump in
 
 `europa-6` dumps with `php artisan demos:dump`. The Tests workflow restores the dump and runs `craft up`, and `craft:update` restores it, updates, then rewrites it with the dump command and syncs it back with the lock and project config.
 
-To change Europa's content or content model, build it, restore `seed.sql` into a Postgres database, make the changes, run `php craft demos/dump` (`php artisan demos:dump` on Craft 6), and `php artisan sync`. Don't run `demos/seed` before dumping: it randomises news dates and adds fake Freeform submissions. The dump keeps only the latest revision of each element, leaves out caches, sessions and logs, and sorts each table's rows, so its diff shows only what changed. Images in `Frontend/Europa/uploads` are at most 2560px; their transforms are generated on demand and ignored.
+To change Europa's content or content model, build it, restore `seed.sql` into a Postgres database, make the changes, run `php craft demos/dump` (`php artisan demos:dump` on Craft 6), and `php artisan sync`. Don't run `demos/seed` before dumping: it randomises news dates and adds fake Freeform submissions. The dump keeps only the latest revision of each element, leaves out caches, sessions and logs, and sorts each table's rows, so its diff shows only what changed. Images in `Frontend/Europa/uploads` are at most 2560px. The transforms the pages use are committed, so hosted demos show images on the first visit: Craft 5's in `Craft5/Europa/web/uploads` and Craft 6's in `Craft6/Europa/public/uploads`, because the two versions name transform folders differently. The kits' `.gitignore` ignores transforms, so add new ones with `git add -f`.
 
 ## Automation
 
