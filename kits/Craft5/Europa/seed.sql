@@ -5956,46 +5956,46 @@ COPY public.addresses (id, "primaryOwnerId", "countryCode", "administrativeArea"
 --
 
 COPY public.assets (id, "volumeId", "folderId", filename, kind, width, height, size, "focalPoint", "deletedWithVolume", "keptFile", "dateModified", "dateCreated", "dateUpdated", "uploaderId", alt, "mimeType") FROM stdin;
-102	1	1	ian-dooley-admiration.jpg	image	749	499	79981	\N	\N	\N	2025-11-18 00:25:59	2020-01-09 07:08:13	2025-12-01 22:26:52	\N	\N	image/jpeg
-17	1	1	van-gogh-weizenfeld-unter-einem-gewitterhimmel.jpeg	image	3840	1878	2824332	\N	\N	\N	2025-11-18 00:25:58	2019-11-30 07:40:01	2025-12-01 22:26:56	\N	Van Gogh’s 1890 painting, “Wheatfield Under Thunderclouds”	image/jpeg
-190	1	1	sensory-art-house-abstract.jpg	image	5616	3744	2850802	\N	\N	\N	2025-11-18 00:25:58	2020-01-16 08:26:59	2025-12-01 22:26:51	879	\N	image/jpeg
-207014	1	62	cole-thomas-the-course-of-empire-desolation.jpg	image	8881	5526	17652363	\N	\N	\N	2025-11-18 00:25:58	2024-02-07 00:40:30	2025-12-03 22:59:27	879	“The Course of Empire (Desolation)” by Cole Thomas	image/jpeg
-207015	1	62	cole-thomas-the-course-of-empire-destruction.jpg	image	8917	5532	17011717	\N	\N	\N	2025-11-18 00:25:58	2024-02-07 00:40:41	2025-12-03 22:59:09	879	“The Course of Empire (Destruction)” by Cole Thomas	image/jpeg
-207016	1	62	cole-thomas-the-course-of-empire-the-arcadian-or-pastoral-state.jpg	image	8733	5442	17175179	\N	\N	\N	2025-11-18 00:25:58	2024-02-07 00:40:48	2025-12-03 22:58:53	879	“The Course of Empire (The Arcadian or Pastoral State)” by Cole Thomas	image/jpeg
-207017	1	62	cole-thomas-the-course-of-empire-the-savage-state.jpg	image	8880	5520	14995771	\N	\N	\N	2025-11-18 00:25:58	2024-02-07 00:40:58	2025-12-03 22:58:07	879	“The Course of Empire” by Cole Thomas	image/jpeg
-211155	3	66	press-kit.zip	compressed	\N	\N	58600	\N	\N	\N	2025-11-20 20:12:02	2025-11-20 20:12:02	2025-11-20 20:12:02	\N	\N	application/zip
-211183	1	1	andrew-faires-V1RLTNjlBW8-unsplash.jpg	image	6209	4139	1812234	\N	\N	\N	2025-11-20 22:10:42	2025-11-20 22:10:42	2025-11-20 22:14:02	\N	Doorway and hall, flanked by two painted portraits.	image/jpeg
-211639	1	1	ian-dooley-w2ooB5BxsU8-unsplash.jpg	image	6000	4000	3354966	\N	\N	\N	2025-11-25 22:06:24	2025-11-25 22:06:24	2025-12-01 22:34:58	879	Photograph of the exterior of the Denver Central Library. The building was designed by Michael Graves, and is composed of simple, jaunty geometric solids and uses natural stone finishes on most surfaces.	image/jpeg
-23	1	62	van-gogh-starry-night.jpg	image	2728	2160	2904790	\N	\N	\N	2025-11-18 00:25:58	2019-11-30 07:43:55	2025-12-01 22:26:53	\N	Van Gogh’s painting, Starry Night	image/jpeg
-262	1	1	van-gogh-the-olive-trees.jpg	image	4500	3580	3049701	\N	\N	\N	2025-11-18 00:25:58	2020-01-17 06:26:35	2025-12-01 22:26:51	\N	Van Gogh’s 1889 painting, “The Olive Trees”	image/jpeg
-263	1	1	van-gogh-view-of-arles-flowering-orchards.jpg	image	3926	3072	2825657	\N	\N	\N	2025-11-18 00:25:58	2020-01-17 06:26:42	2025-12-01 22:26:57	\N	Van Gogh’s 1889 painting, “View of Arles, Flowering Orchards”	image/jpeg
-264	1	1	van-gogh-wheat-field-with-cypresses.jpg	image	3112	2448	6498868	\N	\N	\N	2025-11-18 00:25:58	2020-01-17 06:26:54	2025-12-01 22:26:56	\N	Van Gogh’s 1889 painting, “Wheat Field with Cypresses”	image/jpeg
-278	1	62	van-gogh-self-portrait.jpg	image	4747	6000	10668197	\N	\N	\N	2025-11-18 00:25:58	2020-01-17 08:05:39	2025-12-01 22:26:54	\N	\N	image/jpeg
-287	1	62	adolph-tidemand-hans-gude-bridal-procession-on-the-hardangerfjord.jpg	image	3021	2160	1422111	\N	\N	\N	2025-11-18 00:25:58	2020-01-17 08:24:23	2025-12-01 22:26:55	879	\N	image/jpeg
-288	1	1	exhibitions-current.jpg	image	2198	1589	1508540	0.5153;0.4530	\N	\N	2025-11-18 00:25:58	2020-01-17 08:29:52	2025-12-01 22:26:56	\N	\N	image/jpeg
-289	1	1	exhibitions-upcoming.jpg	image	1762	1362	946538	\N	\N	\N	2025-11-18 00:25:58	2020-01-17 08:34:10	2025-12-01 22:26:56	\N	\N	image/jpeg
-32	1	62	delaunay-circular-forms.jpg	image	2999	1824	2992394	\N	\N	\N	2025-11-18 00:25:58	2019-12-30 07:12:24	2025-12-01 22:26:54	\N	\N	image/jpeg
-330	1	4	veronica.jpg	image	500	500	37398	\N	\N	\N	2025-11-18 00:25:58	2020-01-18 00:43:21	2025-12-01 22:26:51	\N	\N	image/jpeg
-355	1	1	social-share-dark.png	image	1200	630	40566	\N	\N	\N	2025-11-18 00:25:58	2020-01-18 09:02:57	2025-12-01 22:26:56	\N	\N	image/png
-356	1	1	social-share.png	image	1200	630	40850	\N	\N	\N	2025-11-18 00:25:58	2020-01-18 09:04:51	2025-12-01 22:26:56	\N	\N	image/png
-378	1	1	palace-museum-china.jpg	image	3785	2524	2762946	\N	\N	\N	2025-11-18 00:25:58	2020-01-23 11:50:29	2025-12-01 22:26:52	\N	\N	image/jpeg
-379	1	62	prometheus-bound-and-the-oceanids.jpg	image	768	959	123315	\N	\N	\N	2025-11-18 00:25:58	2020-01-23 11:50:30	2025-12-01 22:26:55	\N	\N	image/jpeg
-38	1	62	the-course-of-empire-consummation.jpg	image	1600	850	686260	\N	\N	\N	2025-11-18 00:25:58	2019-12-30 08:07:52	2025-12-01 22:26:53	\N	\N	image/jpeg
-380	1	1	europa-interior-main-stair.jpg	image	4032	3023	1317910	\N	\N	\N	2025-11-18 00:25:58	2020-01-23 11:50:31	2025-12-01 22:26:56	879	\N	image/jpeg
-381	1	1	steve-johnson-abstract-painting.jpg	image	4567	3295	3375812	\N	\N	\N	2025-11-18 00:25:58	2020-01-23 11:50:34	2025-12-01 22:26:51	879	\N	image/jpeg
-382	1	1	europa-interior-pavilion.jpg	image	4323	6484	4311911	\N	\N	\N	2025-11-18 00:25:58	2020-01-23 11:50:49	2025-12-01 22:26:56	879	\N	image/jpeg
-383	1	1	europa-interior-gallery-north.jpg	image	4608	3456	1508975	\N	\N	\N	2025-11-18 00:25:59	2020-01-23 11:50:53	2025-12-03 23:03:06	\N	Wide-angle photo of Europa’s North Gallery, with openings to the mezzanine, below.	image/jpeg
-48	1	62	vassily-kandinsky-on-white-ii.jpg	image	562	600	144579	\N	\N	\N	2025-11-18 00:25:58	2019-12-30 20:38:17	2025-12-01 22:26:53	\N	\N	image/jpeg
-613	1	1	europa-interior-mezzanine.jpg	image	4896	3264	1960676	\N	\N	\N	2025-11-18 00:25:58	2020-01-25 11:57:14	2025-12-03 23:02:32	879	Photo of Europa’s cerulean-tiled mezzanine	image/jpeg
-614	1	1	europa-interior-gallery-south.jpg	image	2726	1820	613563	\N	\N	\N	2025-11-18 00:25:58	2020-01-25 11:57:18	2025-12-03 23:01:46	\N	Wide-angle photo of Europa’s South Gallery with a young guest seated at center	image/jpeg
-66	1	1	europa-interior-courtyard.jpg	image	4896	3264	1960676	\N	\N	\N	2025-11-18 00:25:58	2020-01-08 22:33:41	2025-12-01 22:26:51	879	\N	image/jpeg
-689	1	62	kandinsky-landscape-with-factory-chimney.jpg	image	1920	1545	1333762	\N	\N	\N	2025-11-18 00:25:58	2020-02-17 16:08:23	2025-12-03 23:00:42	\N	“Landscape with Factory Chimney” by Wassily Kandinsky	image/jpeg
-694	1	62	kandinsky-study-for-improvisation.jpg	image	1920	1934	846411	\N	\N	\N	2025-11-18 00:25:58	2020-02-17 16:11:35	2025-12-03 23:00:07	\N	“Study for Improvisation V” by Wassily Kandinsky	image/jpeg
-698	1	62	kandinsky-color-study-squares-concentric-circles.jpg	image	796	600	237003	\N	\N	\N	2025-11-18 00:25:58	2020-02-17 16:13:20	2025-12-03 22:59:58	\N	“Color Study Squares with Concentric Circles” by Wassily Kandinsky	image/jpeg
-702	1	62	vassily-kandinsky-houses-in-munich.jpg	image	586	473	40447	0.4744;0.8658	\N	\N	2025-11-18 00:25:58	2020-02-17 16:14:23	2025-12-03 22:59:46	\N	“Houses in Munich” by Wassily Kandinsky	image/jpeg
-90	1	1	europa-statue-garden.jpg	image	5184	3456	2667923	\N	\N	\N	2025-11-18 00:25:58	2020-01-09 07:04:53	2025-12-01 22:26:52	\N	\N	image/jpeg
-94	1	1	dresden-war-triptych-quiet-contemplation.jpg	image	934	563	120138	\N	\N	\N	2025-11-18 00:25:58	2020-01-09 07:05:43	2025-12-01 22:26:52	\N	\N	image/jpeg
-98	1	1	europa-pavilion-facade.jpg	image	1562	1181	313117	\N	\N	\N	2025-11-18 00:25:58	2020-01-09 07:06:23	2025-12-01 22:26:56	\N	\N	image/jpeg
+102	1	1	ian-dooley-admiration.jpg	image	749	499	79981	\N	\N	\N	2026-11-06 00:43:19	2020-01-09 07:08:13	2025-12-01 22:26:52	\N	\N	image/jpeg
+17	1	1	van-gogh-weizenfeld-unter-einem-gewitterhimmel.jpeg	image	2560	1252	1022263	\N	\N	\N	2026-11-09 13:06:45	2019-11-30 07:40:01	2025-12-01 22:26:56	\N	Van Gogh’s 1890 painting, “Wheatfield Under Thunderclouds”	image/jpeg
+190	1	1	sensory-art-house-abstract.jpg	image	2560	1707	785518	\N	\N	\N	2026-11-09 13:10:45	2020-01-16 08:26:59	2025-12-01 22:26:51	879	\N	image/jpeg
+207014	1	62	cole-thomas-the-course-of-empire-desolation.jpg	image	2560	1593	808881	\N	\N	\N	2026-11-09 13:08:46	2024-02-07 00:40:30	2025-12-03 22:59:27	879	“The Course of Empire (Desolation)” by Cole Thomas	image/jpeg
+207015	1	62	cole-thomas-the-course-of-empire-destruction.jpg	image	2560	1588	824089	\N	\N	\N	2026-11-09 13:08:20	2024-02-07 00:40:41	2025-12-03 22:59:09	879	“The Course of Empire (Destruction)” by Cole Thomas	image/jpeg
+207016	1	62	cole-thomas-the-course-of-empire-the-arcadian-or-pastoral-state.jpg	image	2560	1595	912622	\N	\N	\N	2026-11-09 13:09:37	2024-02-07 00:40:48	2025-12-03 22:58:53	879	“The Course of Empire (The Arcadian or Pastoral State)” by Cole Thomas	image/jpeg
+207017	1	62	cole-thomas-the-course-of-empire-the-savage-state.jpg	image	2560	1591	730021	\N	\N	\N	2026-11-09 13:10:07	2024-02-07 00:40:58	2025-12-03 22:58:07	879	“The Course of Empire” by Cole Thomas	image/jpeg
+211155	3	66	press-kit.zip	compressed	\N	\N	58600	\N	\N	\N	2026-11-06 00:43:19	2025-11-20 20:12:02	2025-11-20 20:12:02	\N	\N	application/zip
+211183	1	1	andrew-faires-V1RLTNjlBW8-unsplash.jpg	image	2560	1707	235498	\N	\N	\N	2026-11-09 13:05:03	2025-11-20 22:10:42	2025-11-20 22:14:02	\N	Doorway and hall, flanked by two painted portraits.	image/jpeg
+211639	1	1	ian-dooley-w2ooB5BxsU8-unsplash.jpg	image	2560	1707	558102	\N	\N	\N	2026-11-09 13:05:35	2025-11-25 22:06:24	2025-12-01 22:34:58	879	Photograph of the exterior of the Denver Central Library. The building was designed by Michael Graves, and is composed of simple, jaunty geometric solids and uses natural stone finishes on most surfaces.	image/jpeg
+23	1	62	van-gogh-starry-night.jpg	image	2560	2027	2149272	\N	\N	\N	2026-11-09 13:07:42	2019-11-30 07:43:55	2025-12-01 22:26:53	\N	Van Gogh’s painting, Starry Night	image/jpeg
+262	1	1	van-gogh-the-olive-trees.jpg	image	2560	2037	1401485	\N	\N	\N	2026-11-09 13:11:26	2020-01-17 06:26:35	2025-12-01 22:26:51	\N	Van Gogh’s 1889 painting, “The Olive Trees”	image/jpeg
+263	1	1	van-gogh-view-of-arles-flowering-orchards.jpg	image	2560	2003	1325306	\N	\N	\N	2026-11-09 13:07:19	2020-01-17 06:26:42	2025-12-01 22:26:57	\N	Van Gogh’s 1889 painting, “View of Arles, Flowering Orchards”	image/jpeg
+264	1	1	van-gogh-wheat-field-with-cypresses.jpg	image	2560	2014	1683151	\N	\N	\N	2026-11-09 13:05:46	2020-01-17 06:26:54	2025-12-01 22:26:56	\N	Van Gogh’s 1889 painting, “Wheat Field with Cypresses”	image/jpeg
+278	1	62	van-gogh-self-portrait.jpg	image	2025	2560	1337061	\N	\N	\N	2026-11-09 13:09:42	2020-01-17 08:05:39	2025-12-01 22:26:54	\N	\N	image/jpeg
+287	1	62	adolph-tidemand-hans-gude-bridal-procession-on-the-hardangerfjord.jpg	image	2560	1830	859855	\N	\N	\N	2026-11-09 13:10:18	2020-01-17 08:24:23	2025-12-01 22:26:55	879	\N	image/jpeg
+288	1	1	exhibitions-current.jpg	image	2198	1589	1508540	0.5153;0.4530	\N	\N	2026-11-06 00:43:19	2020-01-17 08:29:52	2025-12-01 22:26:56	\N	\N	image/jpeg
+289	1	1	exhibitions-upcoming.jpg	image	1762	1362	946538	\N	\N	\N	2026-11-06 00:43:19	2020-01-17 08:34:10	2025-12-01 22:26:56	\N	\N	image/jpeg
+32	1	62	delaunay-circular-forms.jpg	image	2560	1557	1340325	\N	\N	\N	2026-11-09 13:08:22	2019-12-30 07:12:24	2025-12-01 22:26:54	\N	\N	image/jpeg
+330	1	4	veronica.jpg	image	500	500	37398	\N	\N	\N	2026-11-06 00:43:19	2020-01-18 00:43:21	2025-12-01 22:26:51	\N	\N	image/jpeg
+355	1	1	social-share-dark.png	image	1200	630	40566	\N	\N	\N	2026-11-06 00:43:19	2020-01-18 09:02:57	2025-12-01 22:26:56	\N	\N	image/png
+356	1	1	social-share.png	image	1200	630	40850	\N	\N	\N	2026-11-06 00:43:19	2020-01-18 09:04:51	2025-12-01 22:26:56	\N	\N	image/png
+378	1	1	palace-museum-china.jpg	image	2560	1707	1191597	\N	\N	\N	2026-11-09 13:06:26	2020-01-23 11:50:29	2025-12-01 22:26:52	\N	\N	image/jpeg
+379	1	62	prometheus-bound-and-the-oceanids.jpg	image	768	959	123315	\N	\N	\N	2026-11-06 00:43:19	2020-01-23 11:50:30	2025-12-01 22:26:55	\N	\N	image/jpeg
+38	1	62	the-course-of-empire-consummation.jpg	image	1600	850	686260	\N	\N	\N	2026-11-06 00:43:19	2019-12-30 08:07:52	2025-12-01 22:26:53	\N	\N	image/jpeg
+380	1	1	europa-interior-main-stair.jpg	image	2560	1919	424992	\N	\N	\N	2026-11-09 13:06:02	2020-01-23 11:50:31	2025-12-01 22:26:56	879	\N	image/jpeg
+381	1	1	steve-johnson-abstract-painting.jpg	image	2560	1847	1032306	\N	\N	\N	2026-11-09 13:07:26	2020-01-23 11:50:34	2025-12-01 22:26:51	879	\N	image/jpeg
+382	1	1	europa-interior-pavilion.jpg	image	1707	2560	845217	\N	\N	\N	2026-11-09 13:04:24	2020-01-23 11:50:49	2025-12-01 22:26:56	879	\N	image/jpeg
+383	1	1	europa-interior-gallery-north.jpg	image	2560	1920	429817	\N	\N	\N	2026-11-09 13:04:35	2020-01-23 11:50:53	2025-12-03 23:03:06	\N	Wide-angle photo of Europa’s North Gallery, with openings to the mezzanine, below.	image/jpeg
+48	1	62	vassily-kandinsky-on-white-ii.jpg	image	562	600	144579	\N	\N	\N	2026-11-06 00:43:19	2019-12-30 20:38:17	2025-12-01 22:26:53	\N	\N	image/jpeg
+613	1	1	europa-interior-mezzanine.jpg	image	2560	1707	723457	\N	\N	\N	2026-11-09 13:10:56	2020-01-25 11:57:14	2025-12-03 23:02:32	879	Photo of Europa’s cerulean-tiled mezzanine	image/jpeg
+614	1	1	europa-interior-gallery-south.jpg	image	2560	1709	440114	\N	\N	\N	2026-11-09 13:05:16	2020-01-25 11:57:18	2025-12-03 23:01:46	\N	Wide-angle photo of Europa’s South Gallery with a young guest seated at center	image/jpeg
+66	1	1	europa-interior-courtyard.jpg	image	2560	1707	723457	\N	\N	\N	2026-11-09 13:11:12	2020-01-08 22:33:41	2025-12-01 22:26:51	879	\N	image/jpeg
+689	1	62	kandinsky-landscape-with-factory-chimney.jpg	image	1920	1545	1333762	\N	\N	\N	2026-11-06 00:43:19	2020-02-17 16:08:23	2025-12-03 23:00:42	\N	“Landscape with Factory Chimney” by Wassily Kandinsky	image/jpeg
+694	1	62	kandinsky-study-for-improvisation.jpg	image	1920	1934	846411	\N	\N	\N	2026-11-06 00:43:19	2020-02-17 16:11:35	2025-12-03 23:00:07	\N	“Study for Improvisation V” by Wassily Kandinsky	image/jpeg
+698	1	62	kandinsky-color-study-squares-concentric-circles.jpg	image	796	600	237003	\N	\N	\N	2026-11-06 00:43:19	2020-02-17 16:13:20	2025-12-03 22:59:58	\N	“Color Study Squares with Concentric Circles” by Wassily Kandinsky	image/jpeg
+702	1	62	vassily-kandinsky-houses-in-munich.jpg	image	586	473	40447	0.4744;0.8658	\N	\N	2026-11-06 00:43:19	2020-02-17 16:14:23	2025-12-03 22:59:46	\N	“Houses in Munich” by Wassily Kandinsky	image/jpeg
+90	1	1	europa-statue-garden.jpg	image	2560	1707	716442	\N	\N	\N	2026-11-09 13:11:37	2020-01-09 07:04:53	2025-12-01 22:26:52	\N	\N	image/jpeg
+94	1	1	dresden-war-triptych-quiet-contemplation.jpg	image	934	563	120138	\N	\N	\N	2026-11-06 00:43:19	2020-01-09 07:05:43	2025-12-01 22:26:52	\N	\N	image/jpeg
+98	1	1	europa-pavilion-facade.jpg	image	1562	1181	313117	\N	\N	\N	2026-11-06 00:43:19	2020-01-09 07:06:23	2025-12-01 22:26:56	\N	\N	image/jpeg
 \.
 
 
