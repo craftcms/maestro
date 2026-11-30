@@ -9,6 +9,13 @@ on:
 permissions:
   contents: read
 
+# A run clones each kit's repository before it pushes, so an overlapping run's push makes
+# it non-fast-forward. Queue runs instead; a newer pending run replaces an older one,
+# which is fine because each builds everything on main.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   matrix:
     runs-on: ubuntu-latest
