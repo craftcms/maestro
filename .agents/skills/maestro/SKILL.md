@@ -23,7 +23,7 @@ maestro/
 └── .github/        # Tests, publishing, and the weekly skeleton and Craft updates
 ```
 
-Kit handles end in their Craft version: `twig-5`, `wordpress-5`, `europa-5`, `nuxt-5`, `next-5`, `astro-5`, `twig-6`, `blade-6`, `europa-6`, `nuxt-6`, `next-6`, `astro-6`. Craft 5 kits publish to the `5.x` branch of their repository and Craft 6 kits to `6.x`. `europa-5` also publishes to `beta`.
+Kit handles end in their Craft version: `twig-5`, `wordpress-5`, `europa-5`, `nuxt-5`, `next-5`, `astro-5`, `twig-6`, `blade-6`, `europa-6`, `nuxt-6`, `next-6`, `astro-6`. Craft 5 kits publish to the `5.x` branch of their repository and Craft 6 kits to `6.x`. `europa-5` also publishes to `stable` and `europa-6` to `beta`, which the hosted demos deploy.
 
 ## Layers
 

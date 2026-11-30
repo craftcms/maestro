@@ -70,7 +70,7 @@
             ],
             "seed": { "file": "seed.sql", "dump": "php craft demos/dump" },
             "repository": "craftcms/europa-museum",
-            "branches": ["5.x", "beta"]
+            "branches": ["5.x", "stable"]
         },
         "europa-6": {
             "name": "Europa Museum (Craft 6)",
@@ -90,7 +90,7 @@
             "seed": { "file": "seed.sql", "dump": "php artisan demos:dump" },
             "build": { "commands": ["npm install", "npm run build"], "output": ["public/build"] },
             "repository": "craftcms/europa-museum",
-            "branches": "6.x"
+            "branches": ["6.x", "beta"]
         },
         "nuxt-5": {
             "name": "Nuxt (Craft 5)",

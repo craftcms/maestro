@@ -51,7 +51,7 @@ Craft 5 kits:
 | `nuxt-5` | Craft5/Skeleton → Craft5/Base (both into `backend/`) → Craft5/DDEV → Craft5/Headless → Frontend/Nuxt → Craft5/Nuxt | `craftcms/starter-nuxt@5.x` |
 | `next-5` | Craft5/Skeleton → Craft5/Base (both into `backend/`) → Craft5/DDEV → Craft5/Headless → Frontend/Next → Craft5/Next | `craftcms/starter-next@5.x` |
 | `astro-5` | Craft5/Skeleton → Craft5/Base (both into `backend/`) → Craft5/DDEV → Craft5/Headless → Frontend/Astro → Craft5/Astro | `craftcms/starter-astro@5.x` |
-| `europa-5` | Craft5/Skeleton → Craft5/DDEV → Craft5/Base → Frontend/Europa/* → Craft5/Europa | `craftcms/europa-museum@5.x` and `@beta` |
+| `europa-5` | Craft5/Skeleton → Craft5/DDEV → Craft5/Base → Frontend/Europa/* → Craft5/Europa | `craftcms/europa-museum@5.x` and `@stable` |
 
 Craft 6 kits:
 
@@ -59,7 +59,7 @@ Craft 6 kits:
 | --- | --- | --- |
 | `twig-6` | Craft6/Skeleton → Craft6/DDEV → Craft6/Base → Craft6/Guestbook → Frontend/Twig (into `resources/views/`) → Craft6/Twig | `craftcms/starter-twig@6.x` |
 | `blade-6` | Craft6/Skeleton → Craft6/DDEV → Craft6/Base → Craft6/Guestbook → Craft6/Blade | `craftcms/starter-blade@6.x` |
-| `europa-6` | Craft6/Skeleton → Craft6/DDEV → Craft6/Base → Frontend/Europa/* → Craft6/Europa | `craftcms/europa-museum@6.x` |
+| `europa-6` | Craft6/Skeleton → Craft6/DDEV → Craft6/Base → Frontend/Europa/* → Craft6/Europa | `craftcms/europa-museum@6.x` and `@beta` |
 | `nuxt-6` | Craft6/Skeleton → Craft6/Base (both into `backend/`) → Craft6/DDEV → Craft6/Headless → Frontend/Nuxt → Craft6/Nuxt | `craftcms/starter-nuxt@6.x` |
 | `next-6` | Craft6/Skeleton → Craft6/Base (both into `backend/`) → Craft6/DDEV → Craft6/Headless → Frontend/Next → Craft6/Next | `craftcms/starter-next@6.x` |
 | `astro-6` | Craft6/Skeleton → Craft6/Base (both into `backend/`) → Craft6/DDEV → Craft6/Headless → Frontend/Astro → Craft6/Astro | `craftcms/starter-astro@6.x` |
