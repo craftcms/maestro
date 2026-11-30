@@ -8,7 +8,7 @@ description: >
 
 # Maestro
 
-Maestro builds each Craft starter kit by copying its layers from `kits/` into `build/`, in the order `kits.json` lists them. On every push to `main`, the Build and Push Kit Changes workflow builds every kit and pushes it to the repository and branch in `kits.json`. A fix lands once in a layer and reaches every kit that uses it.
+Maestro builds each Craft starter kit by copying its layers from `kits/` into `build/`, in the order `kits.json` lists them. On every push to `main`, the Build and Push Kit Changes workflow builds every kit and pushes it to the repository and branches in `kits.json`. A fix lands once in a layer and reaches every kit that uses it.
 
 README.md covers each mechanism in detail. This skill covers how to find the right layer, how to make a change, and how to check it.
 
@@ -16,14 +16,14 @@ README.md covers each mechanism in detail. This skill covers how to find the rig
 
 ```
 maestro/
-├── kits.json       # every kit: its layers, Craft version, target repository and branch, optional seed and build commands
+├── kits.json       # every kit: its layers, Craft version, target repository and branches, optional seed and build commands
 ├── kits/           # the layers
 ├── orchestrator/   # Laravel app with the build, sync and update commands
 ├── build/          # the last built kit, git-ignored; edit it, then sync
 └── .github/        # Tests, publishing, and the weekly skeleton and Craft updates
 ```
 
-Kit handles end in their Craft version: `twig-5`, `wordpress-5`, `europa-5`, `nuxt-5`, `next-5`, `astro-5`, `twig-6`, `blade-6`, `europa-6`, `nuxt-6`, `next-6`, `astro-6`. Craft 5 kits publish to the `5.x` branch of their repository and Craft 6 kits to `6.x`.
+Kit handles end in their Craft version: `twig-5`, `wordpress-5`, `europa-5`, `nuxt-5`, `next-5`, `astro-5`, `twig-6`, `blade-6`, `europa-6`, `nuxt-6`, `next-6`, `astro-6`. Craft 5 kits publish to the `5.x` branch of their repository and Craft 6 kits to `6.x`. `europa-5` also publishes to `beta`.
 
 ## Layers
 
@@ -126,7 +126,7 @@ DDEV doesn't run in every environment. If you change DDEV config and can't run D
 
 1. Choose the stack: the base layers for its Craft version, a site-type or front-end layer if one fits, and a new kit layer.
 2. Create the kit layer with only what the kit needs: a README with the Contributing section the other kits have, the DDEV `name` and hostnames, and its `.env` overrides.
-3. Add an entry to `kits.json` with `name`, `craft`, `layers`, `repository` and `branch` (`5.x` or `6.x`). Add `seed` if it installs from a database dump, and `build` if it ships built front-end assets.
+3. Add an entry to `kits.json` with `name`, `craft`, `layers`, `repository` and `branches` (`5.x` or `6.x`, or a list such as `["5.x", "beta"]`). Add `seed` if it installs from a database dump, and `build` if it ships built front-end assets.
 4. Add the kit to the matching table in README.md.
 5. Build it, install it as described above, and check that the other kits still build unchanged.
 

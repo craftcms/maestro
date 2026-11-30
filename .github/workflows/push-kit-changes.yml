@@ -78,24 +78,19 @@ jobs:
         working-directory: kit
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
-          KIT: ${{ matrix.kit }}
           KIT_NAME: ${{ matrix.name }}
-          BRANCH: ${{ matrix.branch }}
+          BRANCHES: ${{ matrix.branches }}
           MAESTRO_SHA: ${{ github.sha }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          branches=("$BRANCH")
-          if [ "$KIT" = europa-5 ]; then
-            branches+=(beta)
-          fi
-
+          read -ra branches <<< "$BRANCHES"
           for branch in "${branches[@]}"; do
             if git show-ref --verify --quiet "refs/heads/$branch" || git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
               git checkout "$branch"
             else
-              # Start a new branch from the current branch.
+              # A new branch starts from the default branch, or from the branch pushed before it.
               git checkout -b "$branch"
             fi
             # --force below would add node_modules too, and kits don't ship npm lock files.

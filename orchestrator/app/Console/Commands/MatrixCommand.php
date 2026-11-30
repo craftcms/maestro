@@ -17,7 +17,8 @@ class MatrixCommand extends Command
             'kit' => $handle,
             'name' => $kit['name'],
             'repository' => $kit['repository'],
-            'branch' => $kit['branch'],
+            // The branches the kit is pushed to, separated by spaces. kits.json takes one branch or a list.
+            'branches' => implode(' ', (array) $kit['branches']),
             'craft' => $kit['craft'],
             // Where the Craft project sits in the build: the folder its skeleton layer is copied into.
             'root' => $maestro->layers($handle)[0]['into'],

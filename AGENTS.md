@@ -1,6 +1,6 @@
 # Maestro
 
-Maestro builds the Craft CMS starter kits from layers in `kits/`. `kits.json` lists each kit's layers and the repository and branch it is pushed to. See README.md. Use the `maestro` skill before making changes.
+Maestro builds the Craft CMS starter kits from layers in `kits/`. `kits.json` lists each kit's layers and the repository and branches it is pushed to. See README.md. Use the `maestro` skill before making changes.
 
 - Build: `cd orchestrator && php artisan build <kit>` writes the kit to `build/`.
 - Sync edits back: `php artisan sync` (from `orchestrator/`) after editing in `build/`. Commit in `kits/`, never in `build/`.

@@ -23,7 +23,7 @@
                 "Craft5/Twig"
             ],
             "repository": "craftcms/starter-twig",
-            "branch": "5.x"
+            "branches": "5.x"
         },
         "twig-6": {
             "name": "Twig (Craft 6)",
@@ -37,21 +37,21 @@
                 "Craft6/Twig"
             ],
             "repository": "craftcms/starter-twig",
-            "branch": "6.x"
+            "branches": "6.x"
         },
         "blade-6": {
             "name": "Blade (Craft 6)",
             "craft": 6,
             "layers": ["Craft6/Skeleton", "Craft6/DDEV", "Craft6/Base", "Craft6/Guestbook", "Craft6/Blade"],
             "repository": "craftcms/starter-blade",
-            "branch": "6.x"
+            "branches": "6.x"
         },
         "wordpress-5": {
             "name": "WordPress (Craft 5)",
             "craft": 5,
             "layers": ["Craft5/Skeleton", "Craft5/DDEV", "Craft5/Base", "Craft5/WordPress"],
             "repository": "craftcms/starter-wordpress",
-            "branch": "5.x"
+            "branches": "5.x"
         },
         "europa-5": {
             "name": "Europa Museum (Craft 5)",
@@ -70,7 +70,7 @@
             ],
             "seed": { "file": "seed.sql", "dump": "php craft demos/dump" },
             "repository": "craftcms/europa-museum",
-            "branch": "5.x"
+            "branches": ["5.x", "beta"]
         },
         "europa-6": {
             "name": "Europa Museum (Craft 6)",
@@ -90,7 +90,7 @@
             "seed": { "file": "seed.sql", "dump": "php artisan demos:dump" },
             "build": { "commands": ["npm install", "npm run build"], "output": ["public/build"] },
             "repository": "craftcms/europa-museum",
-            "branch": "6.x"
+            "branches": "6.x"
         },
         "nuxt-5": {
             "name": "Nuxt (Craft 5)",
@@ -104,7 +104,7 @@
                 "Craft5/Nuxt"
             ],
             "repository": "craftcms/starter-nuxt",
-            "branch": "5.x"
+            "branches": "5.x"
         },
         "next-5": {
             "name": "Next (Craft 5)",
@@ -118,7 +118,7 @@
                 "Craft5/Next"
             ],
             "repository": "craftcms/starter-next",
-            "branch": "5.x"
+            "branches": "5.x"
         },
         "astro-5": {
             "name": "Astro (Craft 5)",
@@ -132,7 +132,7 @@
                 "Craft5/Astro"
             ],
             "repository": "craftcms/starter-astro",
-            "branch": "5.x"
+            "branches": "5.x"
         },
         "astro-6": {
             "name": "Astro (Craft 6)",
@@ -146,7 +146,7 @@
                 "Craft6/Astro"
             ],
             "repository": "craftcms/starter-astro",
-            "branch": "6.x"
+            "branches": "6.x"
         },
         "next-6": {
             "name": "Next (Craft 6)",
@@ -160,7 +160,7 @@
                 "Craft6/Next"
             ],
             "repository": "craftcms/starter-next",
-            "branch": "6.x"
+            "branches": "6.x"
         },
         "nuxt-6": {
             "name": "Nuxt (Craft 6)",
@@ -174,7 +174,7 @@
                 "Craft6/Nuxt"
             ],
             "repository": "craftcms/starter-nuxt",
-            "branch": "6.x"
+            "branches": "6.x"
         }
     }
 }
