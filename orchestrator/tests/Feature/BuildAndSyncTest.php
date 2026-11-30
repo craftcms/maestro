@@ -1,6 +1,7 @@
 <?php
 
 use App\Maestro;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 
 beforeEach(function () {
@@ -72,11 +73,11 @@ beforeEach(function () {
     File::put("{$this->root}/kits.json", json_encode([
         'skeletons' => ['Craft5/Skeleton' => ['repository' => 'craftcms/craft', 'ref' => '5.x']],
         'kits' => ['demo' => [
-            'name' => 'Demo', 'craft' => 5, 'repository' => 'craftcms/starter-demo', 'branch' => 'main',
+            'name' => 'Demo', 'craft' => 5, 'repository' => 'craftcms/starter-demo', 'branches' => 'main',
             'layers' => ['Craft5/Skeleton', 'Craft5/Base', 'Craft5/Kit'],
             'build' => ['commands' => ['npm run build'], 'output' => ['web/dist']],
         ], 'headless' => [
-            'name' => 'Headless', 'craft' => 5, 'repository' => 'craftcms/starter-headless', 'branch' => 'main',
+            'name' => 'Headless', 'craft' => 5, 'repository' => 'craftcms/starter-headless', 'branches' => ['main', 'beta'],
             'layers' => [
                 ['layer' => 'Craft5/Skeleton', 'into' => 'backend'],
                 ['layer' => 'Craft5/Headless', 'into' => 'backend'],
@@ -277,4 +278,11 @@ test('build merges DDEV config by top-level key, and sync writes each key back t
             version: "17"
 
         YAML);
+});
+
+test('the matrix lists each kit\'s branches, from one branch or a list', function () {
+    Artisan::call('kits:matrix');
+
+    expect(collect(json_decode(Artisan::output(), true))->pluck('branches', 'kit')->all())
+        ->toBe(['demo' => 'main', 'headless' => 'main beta']);
 });

@@ -74,26 +74,33 @@ jobs:
           REPOSITORY: ${{ matrix.repository }}
         run: git clone --quiet "https://x-access-token:${TOKEN}@github.com/${REPOSITORY}.git" kit
 
-      - name: Copy Build to Kit
-        working-directory: kit
-        run: |
-          # The first push to a new branch (e.g. 6.x) starts it from the default branch.
-          git checkout ${{ matrix.branch }} 2>/dev/null || git checkout -b ${{ matrix.branch }}
-          # --force below would add node_modules too, and kits don't ship npm lock files.
-          rsync -a --delete --exclude .git --exclude node_modules --exclude package-lock.json ../maestro/build/ .
-
-      - name: Commit and Push
+      - name: Copy Build, Commit and Push
         working-directory: kit
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
+          KIT_NAME: ${{ matrix.name }}
+          BRANCHES: ${{ matrix.branches }}
+          MAESTRO_SHA: ${{ github.sha }}
         run: |
-          # --force: kits commit some files their .gitignore excludes, like the starter logo.
-          git add -A --force
-          if git diff --cached --quiet; then
-            echo "No changes for ${{ matrix.name }}."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "${MESSAGE:-Update from Maestro}" -m "Built by craftcms/maestro@${{ github.sha }}"
-          git push origin ${{ matrix.branch }}
+
+          read -ra branches <<< "$BRANCHES"
+          for branch in "${branches[@]}"; do
+            if git show-ref --verify --quiet "refs/heads/$branch" || git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+              git checkout "$branch"
+            else
+              # A new branch starts from the default branch, or from the branch pushed before it.
+              git checkout -b "$branch"
+            fi
+            # --force below would add node_modules too, and kits don't ship npm lock files.
+            rsync -a --delete --exclude .git --exclude node_modules --exclude package-lock.json ../maestro/build/ .
+            # Kits commit some files their .gitignore excludes, like the starter logo.
+            git add -A --force
+            if git diff --cached --quiet; then
+              echo "No changes for $KIT_NAME on $branch."
+            else
+              git commit -m "${MESSAGE:-Update from Maestro}" -m "Built by craftcms/maestro@$MAESTRO_SHA"
+            fi
+            git push origin "$branch"
+          done
