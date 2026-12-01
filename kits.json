@@ -70,7 +70,7 @@
             ],
             "seed": { "file": "seed.sql", "dump": "php craft demos/dump" },
             "repository": "craftcms/europa-museum",
-            "branches": ["5.x", "beta"]
+            "branches": ["5.x", "stable"]
         },
         "europa-6": {
             "name": "Europa Museum (Craft 6)",
