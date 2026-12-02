@@ -20,10 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // The hosted demos' project files are read-only, so keep project config
-        // changes in the database instead of writing them to config/craft/project.
-        if (env('CRAFT_EPHEMERAL')) {
-            ProjectConfig::writeYamlAutomatically(false);
-        }
+        // The hosted demos' project files are read-only, so they set
+        // WRITE_PROJECT_CONFIG_YAML=false to keep project config changes in the database.
+        ProjectConfig::writeYamlAutomatically((bool) env('WRITE_PROJECT_CONFIG_YAML', true));
     }
 }

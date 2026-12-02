@@ -50,4 +50,4 @@ The seeded admin's password isn't public, so create your own with `php artisan c
 
 Hosted demos let visitors change settings, fields, and the rest of the project config in the control panel, which production Craft sites usually don't allow. Keep `allowAdminChanges` on.
 
-Their project files are read-only, so the demos set `CRAFT_EPHEMERAL=1` (see `.env.bref`), and `app/Providers/AppServiceProvider.php` turns off `writeYamlAutomatically` when it's set. Changes are saved to the database only. Craft 6 doesn't read `CRAFT_EPHEMERAL` itself.
+Their project files are read-only, so the demos set `WRITE_PROJECT_CONFIG_YAML=false` (see `.env.bref`), which `app/Providers/AppServiceProvider.php` passes to `writeYamlAutomatically`. Changes are saved to the database only. Locally, Europa writes YAML as usual.
