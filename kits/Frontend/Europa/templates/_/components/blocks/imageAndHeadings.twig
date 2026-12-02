@@ -2,10 +2,11 @@
 
 {% set image = theBlock.image.eagerly().one() %}
 {% set highlightText = theBlock.highlightText ? 'is-highlighted' : '' %}
+{% set textColor = include('_/components/text-color', { textColor: theBlock.textColor, asset: image }) %}
 
 {% set hasHeroImage = entry.heroImage is not empty %}
 
-<div class="content-block image-and-headings-block {{ isFirst }} {{ highlightText }} text-color-scheme-{{ theBlock.textColor }}" data-scroll-section>
+<div class="content-block image-and-headings-block {{ isFirst }} {{ highlightText }} text-color-scheme-{{ textColor }}" data-scroll-section>
 
     <div class="image-and-headings-container">
 
