@@ -68,6 +68,8 @@ Put a file in the lowest layer that every kit needing it shares. To add a kit, a
 
 A kit's `branches` in `kits.json` is one branch, such as `"5.x"`, or a list, such as `["5.x", "beta"]`. Build and Push Kit Changes commits the build to each branch on top of that branch's own history, without force-pushing.
 
+A Craft 5 kit that runs on MySQL sets `"database": "mysql"`. Tests and `craft:update` then install it on MySQL 8.4 instead of Postgres.
+
 A layer can be copied into a subfolder instead of the build root, the way headless kits keep Craft in `backend/`:
 
 ```json
@@ -150,9 +152,9 @@ Review `git status` before committing. Files Craft generates during install, suc
 
 ### Amp orbs
 
-`.agents/setup` installs PHP 8.5 with the extensions needed by both Craft versions, Composer 2, Node 24 matching Europa's `.nvmrc`, and PostgreSQL 17. It installs the orchestrator's locked dependencies and downloads the four sets of locked kit dependencies into Composer's shared cache. Repeated runs preserve `orchestrator/.env` and existing database data, and skip installed system packages.
+`.agents/setup` installs PHP 8.5 with the extensions needed by both Craft versions, Composer 2, Node 24 matching Europa's `.nvmrc`, PostgreSQL 17, and MySQL 8.4 for kits that run on MySQL. It installs the orchestrator's locked dependencies and downloads the four sets of locked kit dependencies into Composer's shared cache. Repeated runs preserve `orchestrator/.env` and existing database data, and skip installed system packages.
 
-`.agents/resume` starts PostgreSQL through `.amp/services.yaml`. It listens only on the orb's loopback interface at port 5432, with username and password `craft`. The `craft` database is for kit development; `craft_update` is disposable scratch space for `craft:update`. Database durability is disabled for speed, so don't use these databases for irreplaceable data.
+`.agents/resume` starts PostgreSQL and MySQL through `.amp/services.yaml`. They listen only on the orb's loopback interface, at ports 5432 and 3306, with username and password `craft`. The `craft` database is for kit development; `craft_update` is disposable scratch space for `craft:update`. Database durability is disabled for speed, so don't use these databases for irreplaceable data.
 
 Build the kit you need with `php artisan build <kit>` from `orchestrator/`, then run `composer install` in its Craft root to use the cached packages. Setup does not select a kit, change `build/`, install Craft, or run migrations. Frontend dependencies remain kit-specific: run `npm install` in the built kit's frontend directory, or in `build/` for Europa. DDEV and Docker aren't needed for this native orb environment.
 
@@ -160,14 +162,14 @@ Amp snapshots successful setup runs and reruns setup when the snapshot is stale.
 
 ### Updating Craft
 
-The kits of each Craft version share one `composer.lock` in `Craft5/Base` or `Craft6/Base`, except `wordpress-5`, whose plugins need their own in `Craft5/WordPress`. Project config YAML is tied to the Craft version that wrote it, so updating Craft means installing on the old version, then upgrading. `craft:update` does that for every kit of a Craft version, using a scratch Postgres database whose tables it drops:
+The kits of each Craft version share one `composer.lock` in `Craft5/Base` or `Craft6/Base`, except `wordpress-5` and the Europa kits, whose plugins need their own in their kit layers. Project config YAML is tied to the Craft version that wrote it, so updating Craft means installing on the old version, then upgrading. `craft:update` does that for every kit of a Craft version, using a scratch Postgres database whose tables it drops, or a scratch MySQL database for kits that set `"database": "mysql"`:
 
 ```bash
 php artisan craft:update 5 --constraint=^5.13.0 --db-database=craft_update
 php artisan craft:update 6 --db-database=craft_update   # the newest beta within ^6.0.0-beta.1
 ```
 
-For each lock and project config pair (`twig-5` or `twig-6` for Guestbook, `wordpress-5`, and `nuxt-5` or `astro-6` for Headless), it builds the kit, installs it on the locked version, raises the `craftcms/cms` constraint, runs `composer update` and `craft up`, and syncs the new lock and project config back. Nothing else the install writes, such as `config/license.key`, is synced. A kit whose lock an earlier run already updated still installs on the old lock first, then takes the updated one. Leave out `--constraint` to update within the current one. The database options default to `craft`/`craft` on `127.0.0.1:5432`.
+For each lock and project config pair (`twig-5` or `twig-6` for Guestbook, `wordpress-5`, and `nuxt-5` or `astro-6` for Headless), it builds the kit, installs it on the locked version, raises the `craftcms/cms` constraint, runs `composer update` and `craft up`, and syncs the new lock and project config back. Nothing else the install writes, such as `config/license.key`, is synced. A kit whose lock an earlier run already updated still installs on the old lock first, then takes the updated one. Leave out `--constraint` to update within the current one. The database options default to `craft`/`craft` on `127.0.0.1:5432`. MySQL kits use the same options on `--mysql-port`, which defaults to 3306.
 
 While Craft 6 is in beta, a new beta can change the schema version, so without the lock a fresh install would pick up a newer beta than the project config was written with and fail.
 
@@ -187,10 +189,10 @@ To change Europa's content or content model, build it, restore `seed.sql` into a
 
 ## Automation
 
-- **Tests** runs the orchestrator tests, then builds every kit, installs it against Postgres from its own project config, fails if installing rewrote that config, runs the kit's build commands, builds the frontend if the kit has one, and requests the control panel login page (plus the home page for non-headless kits).
+- **Tests** runs the orchestrator tests, then builds every kit, installs it against Postgres (MySQL for kits that set `"database": "mysql"`) from its own project config, fails if installing rewrote that config, runs the kit's build commands, builds the frontend if the kit has one, and requests the control panel login page (plus the home page for non-headless kits).
 - **Build and Push Kit Changes** builds every kit on `main` and pushes the result to each of the kit's branches in its repository. It needs a `STARTER_KIT_TOKEN` secret that can push to those repositories. The two workflows below open their pull requests with it too, because pull requests opened with the default `GITHUB_TOKEN` don't trigger Tests. So it also needs write access to contents and pull requests on this repository.
 - **Sync Craft Skeleton** opens a weekly pull request that refreshes the `*/Skeleton` layers from `craftcms/craft`.
-- **Update Craft** runs `craft:update 5` and `craft:update 6` weekly against a Postgres service and opens a pull request per Craft version with the updated locks and project config. Each version runs on its own, so a broken Craft release only blocks its own update.
+- **Update Craft** runs `craft:update 5` and `craft:update 6` weekly against Postgres and MySQL services and opens a pull request per Craft version with the updated locks and project config. Each version runs on its own, so a broken Craft release only blocks its own update.
 
 ## Craft 6 notes
 

@@ -126,7 +126,7 @@ DDEV doesn't run in every environment. If you change DDEV config and can't run D
 
 1. Choose the stack: the base layers for its Craft version, a site-type or front-end layer if one fits, and a new kit layer.
 2. Create the kit layer with only what the kit needs: a README with the Contributing section the other kits have, the DDEV `name` and hostnames, and its `.env` overrides.
-3. Add an entry to `kits.json` with `name`, `craft`, `layers`, `repository` and `branches` (`5.x` or `6.x`, or a list such as `["5.x", "beta"]`). Add `seed` if it installs from a database dump, and `build` if it ships built front-end assets.
+3. Add an entry to `kits.json` with `name`, `craft`, `layers`, `repository` and `branches` (`5.x` or `6.x`, or a list such as `["5.x", "beta"]`). Add `seed` if it installs from a database dump, `build` if it ships built front-end assets, and `"database": "mysql"` if it runs on MySQL instead of Postgres.
 4. Add the kit to the matching table in README.md.
 5. Build it, install it as described above, and check that the other kits still build unchanged.
 
