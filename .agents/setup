@@ -81,7 +81,7 @@ echo 'Installing orchestrator dependencies from composer.lock'
 time composer install --working-dir=orchestrator --no-interaction --prefer-dist --no-progress
 
 echo 'Caching locked kit packages without running kit scripts or changing layers'
-for layer in Craft5/Base Craft5/WordPress Craft5/Europa Craft6/Base; do
+for layer in Craft5/Base Craft5/WordPress Craft5/Europa Craft5/SpokeAndChain Craft6/Base; do
     mkdir -p "$temp/$layer"
     cp "kits/$layer/composer.json" "kits/$layer/composer.lock" "$temp/$layer/"
     time composer install --working-dir="$temp/$layer" --download-only --no-scripts --no-plugins \
