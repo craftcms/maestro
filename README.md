@@ -162,7 +162,7 @@ Amp snapshots successful setup runs and reruns setup when the snapshot is stale.
 
 ### Updating Craft
 
-The kits of each Craft version share one `composer.lock` in `Craft5/Base` or `Craft6/Base`, except `wordpress-5` and the Europa kits, whose plugins need their own in their kit layers. Project config YAML is tied to the Craft version that wrote it, so updating Craft means installing on the old version, then upgrading. `craft:update` does that for every kit of a Craft version, using a scratch Postgres database whose tables it drops, or a scratch MySQL database for kits that set `"database": "mysql"`:
+The kits of each Craft version share one `composer.lock` in `Craft5/Base` or `Craft6/Base`, except kits whose plugins need their own in their kit layer: `wordpress-5` and the [kits with content](#kits-with-content). Project config YAML is tied to the Craft version that wrote it, so updating Craft means installing on the old version, then upgrading. `craft:update` does that for every kit of a Craft version, using a scratch Postgres database whose tables it drops, or a scratch MySQL database for kits that set `"database": "mysql"`:
 
 ```bash
 php artisan craft:update 5 --constraint=^5.13.0 --db-database=craft_update
