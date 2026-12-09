@@ -22,6 +22,7 @@ kits/
     Next/       starter-next's DDEV project name, backend .env example, and README
     Astro/      starter-astro's DDEV project name, backend .env example, and README
     Europa/     the Europa Museum demo: its own Composer files, content model, templates, styles, Laravel Mix build output and seed.sql
+    SpokeAndChain/  the Spoke & Chain Commerce demo on MySQL: its own Composer files, content model, templates, styles, webpack build output, images and seed.sql
   Craft6/
     Skeleton/   mirror of craftcms/craft@6.x
     DDEV/       the DDEV config every Craft 6 kit starts from
@@ -52,6 +53,7 @@ Craft 5 kits:
 | `next-5` | Craft5/Skeleton → Craft5/Base (both into `backend/`) → Craft5/DDEV → Craft5/Headless → Frontend/Next → Craft5/Next | `craftcms/starter-next@5.x` |
 | `astro-5` | Craft5/Skeleton → Craft5/Base (both into `backend/`) → Craft5/DDEV → Craft5/Headless → Frontend/Astro → Craft5/Astro | `craftcms/starter-astro@5.x` |
 | `europa-5` | Craft5/Skeleton → Craft5/DDEV → Craft5/Base → Frontend/Europa/* → Craft5/Europa | `craftcms/europa-museum@5.x` and `@stable` |
+| `spoke-and-chain-5` | Craft5/Skeleton → Craft5/DDEV → Craft5/Base → Craft5/SpokeAndChain | `craftcms/spoke-and-chain@5.x` and `@beta` |
 
 Craft 6 kits:
 
@@ -152,7 +154,7 @@ Review `git status` before committing. Files Craft generates during install, suc
 
 ### Amp orbs
 
-`.agents/setup` installs PHP 8.5 with the extensions needed by both Craft versions, Composer 2, Node 24 matching Europa's `.nvmrc`, PostgreSQL 17, and MySQL 8.4 for kits that run on MySQL. It installs the orchestrator's locked dependencies and downloads the four sets of locked kit dependencies into Composer's shared cache. Repeated runs preserve `orchestrator/.env` and existing database data, and skip installed system packages.
+`.agents/setup` installs PHP 8.5 with the extensions needed by both Craft versions, Composer 2, Node 24 matching Europa's `.nvmrc`, PostgreSQL 17, and MySQL 8.4 for kits that run on MySQL. It installs the orchestrator's locked dependencies and downloads the five sets of locked kit dependencies into Composer's shared cache. Repeated runs preserve `orchestrator/.env` and existing database data, and skip installed system packages.
 
 `.agents/resume` starts PostgreSQL and MySQL through `.amp/services.yaml`. They listen only on the orb's loopback interface, at ports 5432 and 3306, with username and password `craft`. The `craft` database is for kit development; `craft_update` is disposable scratch space for `craft:update`. Database durability is disabled for speed, so don't use these databases for irreplaceable data.
 
@@ -183,9 +185,11 @@ A demo such as Europa ships real content, so it installs from a database dump in
 "seed": { "file": "seed.sql", "dump": "php craft demos/dump" }
 ```
 
-`europa-6` dumps with `php artisan demos:dump`. The Tests workflow restores the dump and runs `craft up`, and `craft:update` restores it, updates, then rewrites it with the dump command and syncs it back with the lock and project config.
+`europa-6` dumps with `php artisan demos:dump`, and `spoke-and-chain-5` with `php craft demos/seed/export`, Spoke & Chain's own command. The Tests workflow restores the dump and runs `craft up`, and `craft:update` restores it, updates, then rewrites it with the dump command and syncs it back with the lock and project config.
 
 To change Europa's content or content model, build it, restore `seed.sql` into a Postgres database, make the changes, run `php craft demos/dump` (`php artisan demos:dump` on Craft 6), and `php artisan sync`. Don't run `demos/seed` before dumping: it randomises news dates and adds fake Freeform submissions. The dump keeps only the latest revision of each element, leaves out caches, sessions and logs, and sorts each table's rows, so its diff shows only what changed. Images in `Frontend/Europa/uploads` are at most 2560px. The transforms the pages use are committed, so hosted demos show images on the first visit: Craft 5's in `Craft5/Europa/web/uploads` and Craft 6's in `Craft6/Europa/public/uploads`, because the two versions name transform folders differently. The kits' `.gitignore` ignores transforms, so add new ones with `git add -f`.
+
+Spoke & Chain runs on MySQL, like its DDEV config and hosted demo. To change its content or content model, build it, restore `seed.sql` into a MySQL database, make the changes, run `php craft demos/seed/export` in `build/`, then `php artisan sync`. Its README covers what the export removes. The transforms its pages use are committed in `Craft5/SpokeAndChain/web/assets/volumes`, like Europa's, and its `.gitignore` ignores transforms, so add new ones with `git add -f`.
 
 ## Automation
 

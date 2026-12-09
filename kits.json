@@ -92,6 +92,15 @@
             "repository": "craftcms/europa-museum",
             "branches": ["6.x", "beta"]
         },
+        "spoke-and-chain-5": {
+            "name": "Spoke & Chain (Craft 5)",
+            "craft": 5,
+            "layers": ["Craft5/Skeleton", "Craft5/DDEV", "Craft5/Base", "Craft5/SpokeAndChain"],
+            "database": "mysql",
+            "seed": { "file": "seed.sql", "dump": "php craft demos/seed/export" },
+            "repository": "craftcms/spoke-and-chain",
+            "branches": ["5.x", "beta"]
+        },
         "nuxt-5": {
             "name": "Nuxt (Craft 5)",
             "craft": 5,

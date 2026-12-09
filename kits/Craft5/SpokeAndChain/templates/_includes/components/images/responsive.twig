@@ -1,0 +1,52 @@
+{# Responsive Images Component #}
+{# Params #}
+{# class: string #}
+{% set class = class is not defined ? null : class %}
+{# srcset: Array of src set sizes #}
+{% set srcset = srcset is not defined ? null : srcset %}
+{# sizes: Key value object of max width and image size descriptor #}
+{% set sizes = sizes is not defined ? null : sizes %}
+{# transform: string or object #}
+{% set transform = transform is not defined ? null : transform %}
+{# image: asset element #}
+{% set image = image is not defined ? null : image %}
+
+{# prep image alt text #}
+{% set imageAlt = image.imageAlt ?? image.title ?? null %}
+
+{# showAlt: boolean - whether or not to output the alt attribute #}
+{% set showAlt = showAlt ?? true %}
+
+{# loading: 'lazy' (default) or 'eager' for images that show above the fold #}
+{% set loading = loading ?? 'lazy' %}
+
+{# fetchpriority: 'high' for the image that's the largest contentful paint #}
+{% set fetchpriority = fetchpriority ?? null %}
+
+{# webp: boolean - whether to transform to WebP, which some email clients can't show #}
+{% set webp = webp ?? true %}
+
+{# Apply the transform if we have it, as WebP when the server can write it #}
+{% if transform and image %}
+  {% if webp and transform is iterable and image.extension != 'svg' and craft.app.images.supportsWebP %}
+    {% set transform = transform|merge({ format: 'webp' }) %}
+  {% endif %}
+  {% do image.setTransform(transform) %}
+{% endif %}
+
+{# Variables #}
+{% set tagOptions = image ? {
+  src: image.url,
+  alt: showAlt ? imageAlt : null,
+  loading: loading,
+  fetchpriority: fetchpriority,
+} : null %}
+{% set tagOptions = tagOptions|merge({ width: image.width, height: image.height }) %}
+{% set tagOptions = class ? tagOptions|merge({ class: class }) : tagOptions %}
+{% set tagOptions = srcset and image ? tagOptions|merge({ srcset: image.getSrcset(srcset) }) : tagOptions %}
+{% set tagOptions = sizes ? tagOptions|merge({ sizes: sizes|map((width, max) => max != 'all' ? "(max-width: #{max}) #{width}" : width)|join(', ') }) : tagOptions %}
+
+{# Output #}
+{% if image and tagOptions %}
+  {{ tag('img', tagOptions) }}
+{% endif %}

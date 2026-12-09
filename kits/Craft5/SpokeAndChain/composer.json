@@ -1,0 +1,72 @@
+{
+  "name": "craftcms/demo-spoke-and-chain",
+  "description": "Spoke & Chain Demo",
+  "keywords": [
+    "craft",
+    "cms",
+    "craftcms",
+    "craft-commerce",
+    "commerce",
+    "project",
+    "demo",
+    "starter"
+  ],
+  "license": "0BSD",
+  "homepage": "https://craftcms.com/demo",
+  "type": "project",
+  "support": {
+    "email": "support@craftcms.com"
+  },
+  "require": {
+    "php": "^8.5",
+    "bref/bref": "^3",
+    "craftcms/aws-s3": "^2",
+    "craftcms/ckeditor": "^5",
+    "craftcms/cms": "^5.12",
+    "craftcms/commerce": "^5",
+    "craftcms/store-hours": "^4",
+    "fakerphp/faker": "^1",
+    "nystudio107/craft-seomatic": "^5",
+    "nystudio107/craft-twigpack": "^5",
+    "putyourlightson/craft-sprig": "^3",
+    "solspace/craft-freeform": "^5",
+    "vlucas/phpdotenv": "^5"
+  },
+  "require-dev": {
+    "craftcms/ecs": "dev-main",
+    "craftcms/phpstan": "dev-main",
+    "phpstan/phpstan": "^2",
+    "yiisoft/yii2-shell": "^2.0.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "modules\\": "modules",
+      "modules\\demos\\": "modules/demos/src/",
+      "sprig\\components\\": "sprig/components/"
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true,
+    "allow-plugins": {
+      "craftcms/plugin-installer": true,
+      "php-http/discovery": true,
+      "yiisoft/yii2-composer": true
+    },
+    "platform": {
+      "php": "8.5"
+    }
+  },
+  "scripts": {
+    "post-create-project-cmd": [
+      "@php -r \"file_exists('.env') || copy('.env.example.dev', '.env');\"",
+      "@php craft db/restore seed.sql > /dev/null 2>&1",
+      "@php craft demos/seed > /dev/null 2>&1"
+    ],
+    "phpstan": "phpstan --memory-limit=1G",
+    "check-cs": "ecs check --ansi",
+    "fix-cs": "ecs check --ansi --fix"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
