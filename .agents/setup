@@ -5,10 +5,11 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export DEBIAN_FRONTEND=noninteractive
 TIMEFORMAT='Finished in %3R seconds'
 
-echo 'Installing PHP 8.5 and PostgreSQL 17 prerequisites'
+echo 'Installing PHP 8.5, PostgreSQL 17 and MySQL 8.4 prerequisites'
 packages=(php8.5-cli php8.5-curl php8.5-mbstring php8.5-xml php8.5-intl
     php8.5-gd php8.5-zip php8.5-bcmath php8.5-pgsql php8.5-sqlite3
-    php8.5-mysql postgresql-17 postgresql-client-17)
+    php8.5-mysql postgresql-17 postgresql-client-17
+    mysql-community-server-core mysql-community-client)
 missing=()
 for package in "${packages[@]}"; do
     if ! dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -qx 'install ok installed'; then
@@ -24,6 +25,10 @@ if ((${#missing[@]})); then
         sudo tee /usr/share/keyrings/postgresql.asc >/dev/null
     echo "deb [signed-by=/usr/share/keyrings/postgresql.asc] https://apt.postgresql.org/pub/repos/apt $VERSION_CODENAME-pgdg main" |
         sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+    # For kits that set "database": "mysql" in kits.json.
+    curl -fsSL https://repo.mysql.com/RPM-GPG-KEY-mysql-2025 | sudo gpg --dearmor --yes -o /usr/share/keyrings/mysql.gpg
+    echo "deb [signed-by=/usr/share/keyrings/mysql.gpg] https://repo.mysql.com/apt/debian/ $VERSION_CODENAME mysql-8.4-lts" |
+        sudo tee /etc/apt/sources.list.d/mysql.list >/dev/null
     # Use an orb-supervised, user-owned cluster instead of a system daemon.
     sudo mkdir -p /etc/postgresql-common
     if ! grep -qx 'create_main_cluster = false' /etc/postgresql-common/createcluster.conf 2>/dev/null; then
@@ -95,4 +100,16 @@ if [[ ! -f "$data/PG_VERSION" ]]; then
         /usr/lib/postgresql/17/bin/postgres --single -D "$data" postgres
 fi
 
-echo 'Orb setup ready; .agents/resume starts PostgreSQL'
+echo 'Initializing disposable local MySQL databases'
+mysql_data="$HOME/.local/share/maestro/mysql"
+mysql_cnf="$HOME/.local/share/maestro/mysql.cnf"
+if [[ ! -d "$mysql_data/mysql" ]]; then
+    printf '%s\n' '[mysqld]' "datadir=$mysql_data" 'socket=/tmp/maestro-mysql.sock' \
+        'pid-file=/tmp/maestro-mysql.pid' 'bind-address=127.0.0.1' 'mysqlx=0' 'secure-file-priv=' > "$mysql_cnf"
+    printf '%s\n' "CREATE USER 'craft'@'%' IDENTIFIED BY 'craft';" "GRANT ALL ON *.* TO 'craft'@'%';" \
+        'CREATE DATABASE craft;' 'CREATE DATABASE craft_update;' > "$temp/mysql-init.sql"
+    # --initialize exits after running the init file; no server is left running in setup.
+    /usr/sbin/mysqld --defaults-file="$mysql_cnf" --initialize-insecure --init-file="$temp/mysql-init.sql"
+fi
+
+echo 'Orb setup ready; .agents/resume starts PostgreSQL and MySQL'

@@ -20,6 +20,7 @@ class CraftUpdateCommand extends Command
         {craft : The Craft major version whose kits to update (5 or 6)}
         {--constraint= : New craftcms/cms constraint, such as ^5.13.0 (defaults to the current one)}
         {--db-host=127.0.0.1} {--db-port=5432}
+        {--mysql-port=3306 : The port for kits that run on MySQL, which use the other database options too}
         {--db-database=craft : A scratch database; its tables are dropped before each install}
         {--db-user=craft} {--db-password=craft}';
 
@@ -52,7 +53,7 @@ class CraftUpdateCommand extends Command
             $config = $this->owner($maestro, $handle, ltrim("{$root}/{$projectConfig}", '/'))
                 ?? throw new RuntimeException("{$handle} has no project config.");
 
-            $runs[$lock.'|'.$config] ??= ['kit' => $handle, 'root' => $root, 'lock' => dirname($lock), 'seed' => $kit['seed'] ?? null];
+            $runs[$lock.'|'.$config] ??= ['kit' => $handle, 'root' => $root, 'lock' => dirname($lock), 'seed' => $kit['seed'] ?? null, 'database' => $kit['database'] ?? 'pgsql'];
         }
 
         // Every run installs on the version the kits were locked to, even after an
@@ -77,7 +78,7 @@ class CraftUpdateCommand extends Command
 
             info("Installing {$run['kit']} on its locked Craft version...");
             $this->shell($project, ['composer', 'install', '--no-interaction']);
-            $this->install($craft, $project, $run['seed']);
+            $this->install($craft, $project, $run['seed'], $run['database']);
 
             if (isset($updated[$run['lock']])) {
                 // The shared lock is already updated, so install it rather than resolving again.
@@ -144,12 +145,12 @@ class CraftUpdateCommand extends Command
     /**
      * @param  array{file: string, dump: string}|null  $seed
      */
-    protected function install(int $craft, string $project, ?array $seed): void
+    protected function install(int $craft, string $project, ?array $seed, string $database): void
     {
         $env = $craft === 5 ? [
-            'CRAFT_DB_DRIVER' => 'pgsql',
+            'CRAFT_DB_DRIVER' => $database,
             'CRAFT_DB_SERVER' => $this->option('db-host'),
-            'CRAFT_DB_PORT' => $this->option('db-port'),
+            'CRAFT_DB_PORT' => $this->option($database === 'mysql' ? 'mysql-port' : 'db-port'),
             'CRAFT_DB_DATABASE' => $this->option('db-database'),
             'CRAFT_DB_USER' => $this->option('db-user'),
             'CRAFT_DB_PASSWORD' => $this->option('db-password'),
@@ -176,7 +177,7 @@ class CraftUpdateCommand extends Command
         if ($craft === 5) {
             // Not `craft db/drop-all-tables`: booting a kit on another kit's tables can fail,
             // e.g. Europa reads its database cache table, which the other kits don't have.
-            $this->resetDatabase();
+            $this->resetDatabase($database);
             $this->shell($project, $seed
                 ? ['php', 'craft', 'db/restore', $seed['file'], '--interactive=0']
                 : ['php', 'craft', 'install', '--interactive=0', ...$credentials]);
@@ -189,10 +190,27 @@ class CraftUpdateCommand extends Command
     }
 
     /**
-     * Empty the scratch Postgres database without booting a kit.
+     * Empty the scratch database without booting a kit.
      */
-    protected function resetDatabase(): void
+    protected function resetDatabase(string $database): void
     {
+        if ($database === 'mysql') {
+            $pdo = new PDO(
+                "mysql:host={$this->option('db-host')};port={$this->option('mysql-port')};dbname={$this->option('db-database')}",
+                $this->option('db-user'),
+                $this->option('db-password'),
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION],
+            );
+
+            $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+
+            foreach ($pdo->query('SHOW FULL TABLES')->fetchAll(PDO::FETCH_NUM) as [$name, $type]) {
+                $pdo->exec(($type === 'VIEW' ? 'DROP VIEW' : 'DROP TABLE')." IF EXISTS `{$name}`");
+            }
+
+            return;
+        }
+
         $pdo = new PDO(
             "pgsql:host={$this->option('db-host')};port={$this->option('db-port')};dbname={$this->option('db-database')}",
             $this->option('db-user'),

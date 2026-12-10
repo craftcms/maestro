@@ -30,6 +30,17 @@ jobs:
         ports:
           - 5432:5432
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+      # For Craft 5 kits that set "database": "mysql" in kits.json.
+      mysql:
+        image: ${{ matrix.craft == 5 && 'mysql:8.4' || '' }}
+        env:
+          MYSQL_ROOT_PASSWORD: craft
+          MYSQL_USER: craft
+          MYSQL_PASSWORD: craft
+          MYSQL_DATABASE: craft
+        ports:
+          - 3306:3306
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1" --health-interval 5s --health-timeout 5s --health-retries 20
 
     steps:
       - uses: actions/checkout@v5
@@ -37,7 +48,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: pdo_pgsql, intl, gd, zip, bcmath
+          extensions: pdo_pgsql, pdo_mysql, intl, gd, zip, bcmath
           coverage: none
 
       - name: Update Craft ${{ matrix.craft }}
