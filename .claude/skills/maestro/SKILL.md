@@ -23,7 +23,7 @@ maestro/
 └── .github/        # Tests, publishing, and the weekly skeleton and Craft updates
 ```
 
-Kit handles end in their Craft version: `twig-5`, `wordpress-5`, `europa-5`, `spoke-and-chain-5`, `nuxt-5`, `next-5`, `astro-5`, `twig-6`, `blade-6`, `europa-6`, `nuxt-6`, `next-6`, `astro-6`. Craft 5 kits publish to the `5.x` branch of their repository and Craft 6 kits to `6.x`. `europa-5` also publishes to `stable`, and `europa-6` and `spoke-and-chain-5` to `beta`, which the hosted demos deploy.
+Kit handles end in their Craft version: `twig-5`, `wordpress-5`, `europa-5`, `spoke-5`, `nuxt-5`, `next-5`, `astro-5`, `twig-6`, `blade-6`, `europa-6`, `nuxt-6`, `next-6`, `astro-6`. Craft 5 kits publish to the `5.x` branch of their repository and Craft 6 kits to `6.x`. `europa-5` also publishes to `stable`, and `europa-6` and `spoke-5` to `beta`, which the hosted demos deploy.
 
 ## Layers
 
@@ -39,7 +39,7 @@ Every kit stacks the same base layers for its Craft version, then up to three of
 | `Frontend/<fe>` | A front end that works on both Craft versions: `frontend/` and its DDEV ports for Nuxt, Next and Astro, the shared templates for Twig, and Europa's templates, uploads, fonts, icons, JavaScript and translations | the kits of that front end |
 | Kit layer | Everything only one kit needs: README, DDEV name, version-specific templates or `.env` overrides | one kit |
 
-The kit layer is always last: `Craft5/Twig`, `Craft6/Blade`, `Craft5/WordPress`, `Craft5/Europa`, `Craft6/Europa`, `Craft5/SpokeAndChain`, `Craft6/Nuxt` and so on. WordPress, Europa and Spoke & Chain have no site-type layer and carry their own content model and `composer.lock`.
+The kit layer is always last: `Craft5/Twig`, `Craft6/Blade`, `Craft5/WordPress`, `Craft5/Europa`, `Craft6/Europa`, `Craft5/Spoke`, `Craft6/Nuxt` and so on. WordPress, Europa and Spoke & Chain have no site-type layer and carry their own content model and `composer.lock`.
 
 Three kit families copy layers into a subfolder with `{ "layer": ..., "into": ... }`:
 
@@ -146,7 +146,7 @@ Don't run `demos:seed` or `demos/seed` before dumping, because it randomises new
 
 ## Spoke & Chain
 
-`spoke-and-chain-5` is the Craft Commerce demo, brought in from `craftcms/spoke-and-chain`. It runs on MySQL 8.4, so `kits.json` gives it `"database": "mysql"`, and Tests and `craft:update` install it against MySQL. It installs from `kits/Craft5/SpokeAndChain/seed.sql`, a MySQL dump that `php craft demos/seed/export` writes. To change its content or content model, restore the seed into MySQL, make the changes, run that command in `build/`, then `php artisan sync`. The export runs `demos/seed` itself, so each export replaces the seed's orders, customers and reviews with new random ones. It commits its webpack output in `web/assets/dist` and its images in `web/assets/volumes`, with the transforms its pages use; add new ones with `git add -f`. There's no Craft 6 version yet.
+`spoke-5` is the Craft Commerce demo, brought in from `craftcms/spoke-and-chain`. It runs on MySQL 8.4, so `kits.json` gives it `"database": "mysql"`, and Tests and `craft:update` install it against MySQL. It installs from `kits/Craft5/Spoke/seed.sql`, a MySQL dump that `php craft demos/seed/export` writes. To change its content or content model, restore the seed into MySQL, make the changes, run that command in `build/`, then `php artisan sync`. The export runs `demos/seed` itself, so each export replaces the seed's orders, customers and reviews with new random ones. It commits its webpack output in `web/assets/dist` and its images in `web/assets/volumes`, with the transforms its pages use; add new ones with `git add -f`. There's no Craft 6 version yet.
 
 ## Craft 6
 
