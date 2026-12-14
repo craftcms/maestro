@@ -20,6 +20,8 @@ class MatrixCommand extends Command
             // The branches the kit is pushed to, separated by spaces. kits.json takes one branch or a list.
             'branches' => implode(' ', (array) $kit['branches']),
             'craft' => $kit['craft'],
+            // The database the kit runs on in Tests and craft:update: pgsql unless kits.json says mysql.
+            'database' => $kit['database'] ?? 'pgsql',
             // Where the Craft project sits in the build: the folder its skeleton layer is copied into.
             'root' => $maestro->layers($handle)[0]['into'],
             // A database dump the kit is installed from instead of `craft install`, relative to its root.

@@ -4,3 +4,4 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 amp orb services ensure
 pg_isready -h 127.0.0.1 -p 5432 -U craft -d craft
+mysqladmin -h 127.0.0.1 -P 3306 -u craft -pcraft --silent ping
