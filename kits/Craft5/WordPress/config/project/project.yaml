@@ -1,4 +1,4 @@
-dateModified: 1794255337
+dateModified: 1797367778
 email:
   fromEmail: travis@pixelandtonic.com
   fromName: travis@pixelandtonic.com
@@ -114,5 +114,5 @@ system:
   live: true
   name: 'Wordpress Starter'
   retryDuration: null
-  schemaVersion: 5.12.0.1
+  schemaVersion: 5.12.0.2
   timeZone: America/Los_Angeles

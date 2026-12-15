@@ -1,4 +1,4 @@
-dateModified: 1794255317
+dateModified: 1797368007
 elementSources:
   craft\elements\Entry:
     -
@@ -186,5 +186,5 @@ system:
   live: true
   name: 'Blog Starter'
   retryDuration: null
-  schemaVersion: 5.12.0.1
+  schemaVersion: 5.12.0.2
   timeZone: America/Los_Angeles
