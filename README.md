@@ -53,7 +53,7 @@ Craft 5 kits:
 | `next-5` | Craft5/Skeleton → Craft5/Base (both into `backend/`) → Craft5/DDEV → Craft5/Headless → Frontend/Next → Craft5/Next | `craftcms/starter-next@5.x` |
 | `astro-5` | Craft5/Skeleton → Craft5/Base (both into `backend/`) → Craft5/DDEV → Craft5/Headless → Frontend/Astro → Craft5/Astro | `craftcms/starter-astro@5.x` |
 | `europa-5` | Craft5/Skeleton → Craft5/DDEV → Craft5/Base → Frontend/Europa/* → Craft5/Europa | `craftcms/europa-museum@5.x` and `@stable` |
-| `spoke-5` | Craft5/Skeleton → Craft5/DDEV → Craft5/Base → Craft5/Spoke | `craftcms/spoke-and-chain@5.x` and `@beta` |
+| `spoke-5` | Craft5/Skeleton → Craft5/DDEV → Craft5/Base → Craft5/Spoke | `craftcms/spoke-and-chain@5.x`, `@stable` and `@beta` |
 
 Craft 6 kits:
 

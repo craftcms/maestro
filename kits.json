@@ -99,7 +99,7 @@
             "database": "mysql",
             "seed": { "file": "seed.sql", "dump": "php craft demos/seed/export" },
             "repository": "craftcms/spoke-and-chain",
-            "branches": ["5.x", "beta"]
+            "branches": ["5.x", "stable", "beta"]
         },
         "nuxt-5": {
             "name": "Nuxt (Craft 5)",
