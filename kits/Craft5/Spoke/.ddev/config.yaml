@@ -1,0 +1,5 @@
+name: spoke-and-chain
+database:
+    type: mysql
+    version: "8.4"
+nodejs_version: "24"

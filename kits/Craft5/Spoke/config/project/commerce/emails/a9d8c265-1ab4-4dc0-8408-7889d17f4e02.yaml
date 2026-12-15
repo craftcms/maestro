@@ -1,0 +1,16 @@
+bcc: null
+cc: null
+enabled: false
+language: orderLanguage
+name: 'Order Shipped'
+pdf: null
+plainTextTemplatePath: null
+recipientType: customer
+renderSite: 5712e1f3-7800-493e-b74b-c2887dc25c81 # Spoke & Chain
+replyTo: null
+senderAddress: null
+senderName: null
+store: 084e99dd-eb3e-4322-8616-8a04eda795ae # Primary Store
+subject: '{{order.shortNumber}} Shipped!'
+templatePath: _special/emails/shipped
+to: null
