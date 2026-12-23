@@ -3345,7 +3345,8 @@ CREATE TABLE public.freeform_saved_forms (
     payload text,
     "dateCreated" timestamp(0) without time zone,
     "dateUpdated" timestamp(0) without time zone,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
+    uid character(36) DEFAULT '0'::bpchar NOT NULL,
+    "countsTowardSessionLimit" boolean
 );
 
 
@@ -7659,7 +7660,7 @@ COPY public.freeform_rules_submit_form (id, "formId", "dateCreated", "dateUpdate
 -- Data for Name: freeform_saved_forms; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_saved_forms (id, "sessionId", "formId", token, payload, "dateCreated", "dateUpdated", uid) FROM stdin;
+COPY public.freeform_saved_forms (id, "sessionId", "formId", token, payload, "dateCreated", "dateUpdated", uid, "countsTowardSessionLimit") FROM stdin;
 \.
 
 
@@ -7803,7 +7804,7 @@ COPY public.imagetransforms (id, name, handle, mode, "position", width, height, 
 --
 
 COPY public.info (id, version, "schemaVersion", maintenance, "fieldVersion", "dateCreated", "dateUpdated", uid, "configVersion") FROM stdin;
-1	5.12.4	5.12.0.2	f	3@bebigfkyza	2019-11-25 23:37:04	2026-12-15 20:50:02	b11a290b-ac19-4da8-84ec-fb6620253195	kypvjxptywta
+1	5.12.4	5.12.0.2	f	3@bebigfkyza	2019-11-25 23:37:04	2026-12-23 09:04:47	b11a290b-ac19-4da8-84ec-fb6620253195	ytppzfitcsgf
 \.
 
 
@@ -8251,6 +8252,8 @@ COPY public.migrations (id, name, "applyTime", "dateCreated", "dateUpdated", uid
 513	m261202_180000_AddSubmissionReplyRetention	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	a16b1e66-fa72-483c-8e7f-2c55e1900425	plugin:freeform
 514	m261206_220000_AddIntegrationChecks	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	cd5783ef-0071-4b68-8788-77dc1e9c5428	plugin:freeform
 515	m261212_120000_AddAiFieldFailuresPrimaryKey	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	39a7be44-9f89-411f-9803-80cc4f9e844c	plugin:freeform
+516	m261215_180000_SplitDataUtilityPermissions	2026-12-23 09:04:47	2026-12-23 09:04:47	2026-12-23 09:04:47	73fd0bb3-eefd-4ec3-845a-7e1abf89a684	plugin:freeform
+517	m261215_190000_PreserveExistingSavedForms	2026-12-23 09:04:47	2026-12-23 09:04:47	2026-12-23 09:04:47	bb371395-268a-4fdf-af9b-bbc994a9b0f1	plugin:freeform
 58	Install	2019-11-25 23:37:07	2019-11-25 23:37:07	2019-11-25 23:37:07	db7a5acb-baf5-4c36-a6d1-af002be665fd	craft
 59	m150403_183908_migrations_table_changes	2019-11-25 23:37:07	2019-11-25 23:37:07	2019-11-25 23:37:07	9dd4a102-e4c9-4fa4-9bb0-615b4cab9eb1	craft
 6	m180120_140521_CraftUpgrade	2019-11-25 23:37:04	2019-11-25 23:37:04	2019-11-25 23:37:04	80340197-f786-405a-ae5e-84e11e931583	plugin:freeform
@@ -8341,10 +8344,10 @@ COPY public.plugins (id, handle, version, "schemaVersion", "installDate", "dateC
 20	oembed	1.3.15	1.0.1	2020-01-15 22:49:53	2020-01-15 22:49:53	2022-03-16 13:38:16	7f74f754-24e9-47df-8b18-04d03daeae17
 21	imager-x	v3.5.5	3.0.0	2021-03-25 00:27:08	2021-03-25 00:27:08	2022-03-07 17:17:55	25481b95-a459-42da-9356-05f36c07e0f9
 22	guide	2.2.1	2.0.0	2021-07-13 16:34:57	2021-07-13 16:34:57	2022-03-16 13:38:16	607b74d2-33c4-4ff2-a8ea-3c33b5d4bc4f
-24	aws-s3	2.3.2	2.0	2022-02-22 18:46:47	2022-02-22 18:46:47	2026-11-05 18:46:09	80c4f551-7a8c-43e3-a815-20457c825a6a
+24	aws-s3	2.4.0	2.0	2022-02-22 18:46:47	2022-02-22 18:46:47	2026-12-23 09:04:46	80c4f551-7a8c-43e3-a815-20457c825a6a
 25	twigpack	5.0.0	1.0.0	2022-03-11 18:48:05	2022-03-11 18:48:05	2025-11-14 20:34:08	d0f7a7d5-8020-45f7-b517-c566877e4648
 26	ckeditor	5.11.2	5.6.0.0	2024-02-05 20:35:46	2024-02-05 20:35:46	2026-12-15 20:50:00	99a71ffe-9fa6-4df2-acd1-993892a1768b
-4	freeform	5.19.9	5.19.8	2019-11-25 23:37:04	2019-11-25 23:37:04	2026-12-15 20:50:02	dbce5e9f-3a16-4ec0-8858-92c770324088
+4	freeform	5.19.12	5.19.10	2019-11-25 23:37:04	2019-11-25 23:37:04	2026-12-23 09:04:47	dbce5e9f-3a16-4ec0-8858-92c770324088
 8	mix	1.5.2	1.0.0	2019-11-25 23:37:05	2019-11-25 23:37:05	2022-03-07 17:17:55	f95bf1e5-00d8-4900-889c-bc07ef956175
 \.
 
@@ -8407,7 +8410,7 @@ ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.6	"italic"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.7	"bulletedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.8	"numberedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.9	"link"
-dateModified	1797367802
+dateModified	1798016687
 elementSources.craft\\elements\\Asset.0.defaultSort.0	"dateCreated"
 elementSources.craft\\elements\\Asset.0.defaultSort.1	"desc"
 elementSources.craft\\elements\\Asset.0.defaultViewMode	""
@@ -11854,7 +11857,7 @@ plugins.ckeditor.schemaVersion	"5.6.0.0"
 plugins.freeform.edition	"lite"
 plugins.freeform.enabled	true
 plugins.freeform.licenseKey	"VKEWWWS910PS87ALDS4HIVX8"
-plugins.freeform.schemaVersion	"5.19.8"
+plugins.freeform.schemaVersion	"5.19.10"
 plugins.freeform.settings.activityMode	"minimal"
 plugins.freeform.settings.ajaxByDefault	"1"
 plugins.freeform.settings.alertNotificationRecipients	""
@@ -14648,7 +14651,7 @@ SELECT pg_catalog.setval('public.info_id_seq', 1, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 515, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 517, true);
 
 
 --

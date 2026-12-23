@@ -1,4 +1,4 @@
-dateModified: 1797367945
+dateModified: 1798016716
 elementSources:
   craft\elements\Asset:
     -
@@ -218,7 +218,7 @@ plugins:
     edition: pro
     enabled: true
     licenseKey: 5MSLVVCLNO91XX5P8MBVKF1N
-    schemaVersion: 5.19.8
+    schemaVersion: 5.19.10
     settings:
       activityMode: minimal
       ajaxByDefault: false
