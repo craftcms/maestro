@@ -2095,7 +2095,8 @@ CREATE TABLE public.freeform_export_notifications (
     "dateUpdated" timestamp(0) without time zone,
     uid character(36) DEFAULT '0'::bpchar NOT NULL,
     enabled boolean DEFAULT true,
-    "cronExpression" character varying(255)
+    "cronExpression" character varying(255),
+    "allowAdvancedTwig" boolean DEFAULT false NOT NULL
 );
 
 
@@ -2433,7 +2434,13 @@ CREATE TABLE public.freeform_forms (
     "updatedByUserId" integer,
     "dateArchived" timestamp(0) without time zone DEFAULT NULL::timestamp without time zone,
     "dateTrashed" timestamp(0) without time zone DEFAULT NULL::timestamp without time zone,
-    "trashedFromMerge" boolean DEFAULT false NOT NULL
+    "trashedFromMerge" boolean DEFAULT false NOT NULL,
+    "allowAdvancedReturnUrlTwig" boolean DEFAULT false NOT NULL,
+    "advancedPostForwardingIntegrationId" integer,
+    "allowAdvancedSaveRedirectTwig" boolean DEFAULT false NOT NULL,
+    "legacyTwigScopes" smallint DEFAULT 0 NOT NULL,
+    "returnUrlAllowedOrigins" text,
+    "legacyReturnUrlSource" character(64)
 );
 
 
@@ -2450,7 +2457,9 @@ CREATE TABLE public.freeform_forms_fields (
     "order" integer DEFAULT 0,
     "dateCreated" timestamp(0) without time zone NOT NULL,
     "dateUpdated" timestamp(0) without time zone NOT NULL,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
+    uid character(36) DEFAULT '0'::bpchar NOT NULL,
+    "allowAdvancedUploadLocationTwig" boolean DEFAULT false NOT NULL,
+    "allowAdvancedPaymentTwig" boolean DEFAULT false NOT NULL
 );
 
 
@@ -2864,7 +2873,8 @@ CREATE TABLE public.freeform_integrations (
     uid character(36) DEFAULT '0'::bpchar NOT NULL,
     enabled boolean DEFAULT true,
     legacy boolean DEFAULT false,
-    "connectionEstablished" boolean DEFAULT false
+    "connectionEstablished" boolean DEFAULT false,
+    "allowAdvancedSlackTwig" boolean DEFAULT false NOT NULL
 );
 
 
@@ -3007,7 +3017,8 @@ CREATE TABLE public.freeform_notification_template_wrappers (
     content text NOT NULL,
     "dateCreated" timestamp(0) without time zone,
     "dateUpdated" timestamp(0) without time zone,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
+    uid character(36) DEFAULT '0'::bpchar NOT NULL,
+    "allowAdvancedTwig" boolean DEFAULT false NOT NULL
 );
 
 
@@ -3058,7 +3069,8 @@ CREATE TABLE public.freeform_notification_templates (
     "autoText" boolean DEFAULT true NOT NULL,
     "pdfTemplateIds" text,
     "formId" integer,
-    "wrapperId" integer
+    "wrapperId" integer,
+    "allowAdvancedTwig" boolean DEFAULT false NOT NULL
 );
 
 
@@ -3137,7 +3149,8 @@ CREATE TABLE public.freeform_pdf_templates (
     "sortOrder" integer DEFAULT 0 NOT NULL,
     "dateCreated" timestamp(0) without time zone NOT NULL,
     "dateUpdated" timestamp(0) without time zone NOT NULL,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
+    uid character(36) DEFAULT '0'::bpchar NOT NULL,
+    "advancedTwigFingerprint" character varying(64)
 );
 
 
@@ -3345,7 +3358,8 @@ CREATE TABLE public.freeform_saved_forms (
     payload text,
     "dateCreated" timestamp(0) without time zone,
     "dateUpdated" timestamp(0) without time zone,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
+    uid character(36) DEFAULT '0'::bpchar NOT NULL,
+    "countsTowardSessionLimit" boolean
 );
 
 
@@ -7369,7 +7383,7 @@ COPY public.freeform_email_marketing_lists (id, "integrationId", "resourceId", n
 -- Data for Name: freeform_export_notifications; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_export_notifications (id, "profileId", name, "fileType", "fileName", frequency, recipients, subject, message, "dateCreated", "dateUpdated", uid, enabled, "cronExpression") FROM stdin;
+COPY public.freeform_export_notifications (id, "profileId", name, "fileType", "fileName", frequency, recipients, subject, message, "dateCreated", "dateUpdated", uid, enabled, "cronExpression", "allowAdvancedTwig") FROM stdin;
 \.
 
 
@@ -7432,8 +7446,8 @@ COPY public.freeform_form_merges (id, "sourceId", "targetId", "userId", status, 
 -- Data for Name: freeform_forms; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_forms (id, name, handle, "spamBlockCount", "dateCreated", "dateUpdated", uid, "order", "gtmId", "gtmEventName", type, metadata, "createdByUserId", "updatedByUserId", "dateArchived", "dateTrashed", "trashedFromMerge") FROM stdin;
-5	Contact	contact	0	2020-01-23 11:55:43	2025-11-21 19:53:37	0c1ceea2-7e7f-46ba-991d-1f2d1713b3e1	1			Solspace\\Freeform\\Form\\Types\\Regular	{"behavior":{"ajax":true,"successBehavior":"reload","duplicateCheck":"no_limit","showProcessingSpinner":true,"successTemplate":"","stopSubmissionsAfter":null,"showProcessingText":true,"returnUrl":"","processingText":"Processing...","successMessage":"Form has been submitted successfully!","errorMessage":"Sorry, there was an error submitting the form. Please try again."},"general":{"name":"Contact","storeData":true,"handle":"contact","defaultStatus":"1","type":"Solspace\\\\Freeform\\\\Form\\\\Types\\\\Regular","collectIpAddresses":true,"sites":[],"allowUsersToOptIn":false,"translations":false,"optInCheckbox":null,"submissionTitle":"Query from {{ firstName }} on {{ dateCreated|date(\\"Y-m-d\\") }}","formattingTemplate":"flexbox\\/index.twig","description":"","color":"#000000","attributes":{"form":{},"row":{},"success":{},"errors":{}}}}	\N	\N	\N	\N	f
+COPY public.freeform_forms (id, name, handle, "spamBlockCount", "dateCreated", "dateUpdated", uid, "order", "gtmId", "gtmEventName", type, metadata, "createdByUserId", "updatedByUserId", "dateArchived", "dateTrashed", "trashedFromMerge", "allowAdvancedReturnUrlTwig", "advancedPostForwardingIntegrationId", "allowAdvancedSaveRedirectTwig", "legacyTwigScopes", "returnUrlAllowedOrigins", "legacyReturnUrlSource") FROM stdin;
+5	Contact	contact	0	2020-01-23 11:55:43	2025-11-21 19:53:37	0c1ceea2-7e7f-46ba-991d-1f2d1713b3e1	1			Solspace\\Freeform\\Form\\Types\\Regular	{"behavior":{"ajax":true,"successBehavior":"reload","duplicateCheck":"no_limit","showProcessingSpinner":true,"successTemplate":"","stopSubmissionsAfter":null,"showProcessingText":true,"returnUrl":"","processingText":"Processing...","successMessage":"Form has been submitted successfully!","errorMessage":"Sorry, there was an error submitting the form. Please try again."},"general":{"name":"Contact","storeData":true,"handle":"contact","defaultStatus":"1","type":"Solspace\\\\Freeform\\\\Form\\\\Types\\\\Regular","collectIpAddresses":true,"sites":[],"allowUsersToOptIn":false,"translations":false,"optInCheckbox":null,"submissionTitle":"Query from {{ firstName }} on {{ dateCreated|date(\\"Y-m-d\\") }}","formattingTemplate":"flexbox\\/index.twig","description":"","color":"#000000","attributes":{"form":{},"row":{},"success":{},"errors":{}}}}	\N	\N	\N	\N	f	f	\N	f	15	\N	\N
 \.
 
 
@@ -7441,11 +7455,11 @@ COPY public.freeform_forms (id, name, handle, "spamBlockCount", "dateCreated", "
 -- Data for Name: freeform_forms_fields; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_forms_fields (id, "formId", type, metadata, "rowId", "order", "dateCreated", "dateUpdated", uid) FROM stdin;
-1	5	Solspace\\Freeform\\Fields\\Implementations\\TextField	{"label":"First Name","encrypted":false,"handle":"firstName","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"defaultValue":null,"maxLength":null}	1	0	2024-02-05 20:12:07	2025-11-21 18:40:11	38b8aeb6-f7c3-449f-9242-5dd2169c6165
-2	5	Solspace\\Freeform\\Fields\\Implementations\\TextField	{"label":"Last Name","encrypted":false,"handle":"lastName","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"defaultValue":null,"maxLength":null}	1	1	2024-02-05 20:12:07	2025-11-21 18:40:11	43381c30-7439-49a7-9ef9-60376d21620b
-3	5	Solspace\\Freeform\\Fields\\Implementations\\EmailField	{"label":"Email","encrypted":false,"handle":"email","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"defaultValue":null,"maxLength":null}	2	0	2024-02-05 20:12:07	2025-11-21 18:40:11	ae434d47-d12c-47af-a08e-aea7fc06f16b
-4	5	Solspace\\Freeform\\Fields\\Implementations\\TextareaField	{"defaultValue":null,"label":"Message","encrypted":false,"rows":5,"handle":"message","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"maxLength":null}	3	0	2024-02-05 20:12:07	2025-11-21 18:40:11	076e8893-6aca-43f8-a4aa-542976b41ddd
+COPY public.freeform_forms_fields (id, "formId", type, metadata, "rowId", "order", "dateCreated", "dateUpdated", uid, "allowAdvancedUploadLocationTwig", "allowAdvancedPaymentTwig") FROM stdin;
+1	5	Solspace\\Freeform\\Fields\\Implementations\\TextField	{"label":"First Name","encrypted":false,"handle":"firstName","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"defaultValue":null,"maxLength":null}	1	0	2024-02-05 20:12:07	2025-11-21 18:40:11	38b8aeb6-f7c3-449f-9242-5dd2169c6165	f	f
+2	5	Solspace\\Freeform\\Fields\\Implementations\\TextField	{"label":"Last Name","encrypted":false,"handle":"lastName","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"defaultValue":null,"maxLength":null}	1	1	2024-02-05 20:12:07	2025-11-21 18:40:11	43381c30-7439-49a7-9ef9-60376d21620b	f	f
+3	5	Solspace\\Freeform\\Fields\\Implementations\\EmailField	{"label":"Email","encrypted":false,"handle":"email","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"defaultValue":null,"maxLength":null}	2	0	2024-02-05 20:12:07	2025-11-21 18:40:11	ae434d47-d12c-47af-a08e-aea7fc06f16b	f	f
+4	5	Solspace\\Freeform\\Fields\\Implementations\\TextareaField	{"defaultValue":null,"label":"Message","encrypted":false,"rows":5,"handle":"message","fieldType":null,"instructions":"","attributes":{"input":{},"label":{},"instructions":{},"container":{},"error":{},"option":{},"optionLabel":{}},"placeholder":"","required":true,"requiredMessage":null,"maxLength":null}	3	0	2024-02-05 20:12:07	2025-11-21 18:40:11	076e8893-6aca-43f8-a4aa-542976b41ddd	f	f
 \.
 
 
@@ -7539,7 +7553,7 @@ COPY public.freeform_integration_checks (id, "integrationId", fingerprint, "chec
 -- Data for Name: freeform_integrations; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_integrations (id, name, handle, type, class, metadata, "dateCreated", "dateUpdated", uid, enabled, legacy, "connectionEstablished") FROM stdin;
+COPY public.freeform_integrations (id, name, handle, type, class, metadata, "dateCreated", "dateUpdated", uid, enabled, legacy, "connectionEstablished", "allowAdvancedSlackTwig") FROM stdin;
 \.
 
 
@@ -7563,7 +7577,7 @@ COPY public.freeform_limited_users (id, name, description, settings, "dateCreate
 -- Data for Name: freeform_notification_template_wrappers; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_notification_template_wrappers (id, name, handle, description, content, "dateCreated", "dateUpdated", uid) FROM stdin;
+COPY public.freeform_notification_template_wrappers (id, name, handle, description, content, "dateCreated", "dateUpdated", uid, "allowAdvancedTwig") FROM stdin;
 \.
 
 
@@ -7571,7 +7585,7 @@ COPY public.freeform_notification_template_wrappers (id, name, handle, descripti
 -- Data for Name: freeform_notification_templates; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_notification_templates (id, name, handle, subject, description, "fromName", "fromEmail", "replyToEmail", cc, bcc, "bodyHtml", "bodyText", "includeAttachments", "presetAssets", "sortOrder", "dateCreated", "dateUpdated", uid, "replyToName", "autoText", "pdfTemplateIds", "formId", "wrapperId") FROM stdin;
+COPY public.freeform_notification_templates (id, name, handle, subject, description, "fromName", "fromEmail", "replyToEmail", cc, bcc, "bodyHtml", "bodyText", "includeAttachments", "presetAssets", "sortOrder", "dateCreated", "dateUpdated", uid, "replyToName", "autoText", "pdfTemplateIds", "formId", "wrapperId", "allowAdvancedTwig") FROM stdin;
 \.
 
 
@@ -7587,7 +7601,7 @@ COPY public.freeform_payments (id, "integrationId", "fieldId", "submissionId", "
 -- Data for Name: freeform_pdf_templates; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_pdf_templates (id, name, description, "fileName", body, "sortOrder", "dateCreated", "dateUpdated", uid) FROM stdin;
+COPY public.freeform_pdf_templates (id, name, description, "fileName", body, "sortOrder", "dateCreated", "dateUpdated", uid, "advancedTwigFingerprint") FROM stdin;
 \.
 
 
@@ -7659,7 +7673,7 @@ COPY public.freeform_rules_submit_form (id, "formId", "dateCreated", "dateUpdate
 -- Data for Name: freeform_saved_forms; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_saved_forms (id, "sessionId", "formId", token, payload, "dateCreated", "dateUpdated", uid) FROM stdin;
+COPY public.freeform_saved_forms (id, "sessionId", "formId", token, payload, "dateCreated", "dateUpdated", uid, "countsTowardSessionLimit") FROM stdin;
 \.
 
 
@@ -7803,7 +7817,7 @@ COPY public.imagetransforms (id, name, handle, mode, "position", width, height, 
 --
 
 COPY public.info (id, version, "schemaVersion", maintenance, "fieldVersion", "dateCreated", "dateUpdated", uid, "configVersion") FROM stdin;
-1	5.12.4	5.12.0.2	f	3@bebigfkyza	2019-11-25 23:37:04	2026-12-15 20:50:02	b11a290b-ac19-4da8-84ec-fb6620253195	kypvjxptywta
+1	5.12.4	5.12.0.2	f	3@bebigfkyza	2019-11-25 23:37:04	2026-12-30 09:04:55	b11a290b-ac19-4da8-84ec-fb6620253195	rhzzooariuhz
 \.
 
 
@@ -8251,6 +8265,22 @@ COPY public.migrations (id, name, "applyTime", "dateCreated", "dateUpdated", uid
 513	m261202_180000_AddSubmissionReplyRetention	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	a16b1e66-fa72-483c-8e7f-2c55e1900425	plugin:freeform
 514	m261206_220000_AddIntegrationChecks	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	cd5783ef-0071-4b68-8788-77dc1e9c5428	plugin:freeform
 515	m261212_120000_AddAiFieldFailuresPrimaryKey	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	39a7be44-9f89-411f-9803-80cc4f9e844c	plugin:freeform
+516	m261215_180000_SplitDataUtilityPermissions	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	26172a4a-23d2-46f0-ba55-c049778522c2	plugin:freeform
+517	m261215_190000_PreserveExistingSavedForms	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	82119088-f839-4e2b-b936-32f6e9acfbca	plugin:freeform
+518	m261224_230000_ApproveAdvancedPdfTemplates	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	059c2d38-9d56-4f72-9c7f-79d05cc05728	plugin:freeform
+519	m261225_000000_PreserveExistingPdfTemplateRendering	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	c3ff40b0-27b0-4a2a-b11e-1d5861e4fa6c	plugin:freeform
+520	m261225_020000_PreserveExistingReturnUrlTwig	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	48e9b525-3f33-4511-a195-7a0f211ad660	plugin:freeform
+521	m261226_000000_PreserveExistingUploadLocationTwig	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	cbfbe301-be94-47d0-bdb2-d755f8d33748	plugin:freeform
+522	m261226_043000_PreserveExistingPostForwardingDestinations	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	d0ad81bf-80e9-4ac9-9410-1e40e25259eb	plugin:freeform
+523	m261226_121000_PreserveExistingNotificationTwig	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	a8bffe74-7813-4e20-ba98-8aa0a2866e03	plugin:freeform
+524	m261226_130000_RenameHtmlBlockTwigSetting	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	79b0eb0f-7244-4d0b-bd41-55a198c4b2d8	plugin:freeform
+525	m261226_140000_RenameMcpConfirmationSetting	2026-12-30 09:04:54	2026-12-30 09:04:54	2026-12-30 09:04:54	43eac625-2e7d-46e8-8b5f-51a4090956a0	plugin:freeform
+526	m261226_143000_PreserveExistingSlackTwig	2026-12-30 09:04:55	2026-12-30 09:04:55	2026-12-30 09:04:55	d3eadca6-6eac-4a84-870c-4c65f5fc96a8	plugin:freeform
+527	m261226_150000_PreserveExistingSaveRedirectTwig	2026-12-30 09:04:55	2026-12-30 09:04:55	2026-12-30 09:04:55	e3dd9194-9f25-4d3e-b1f6-9b7081af8c47	plugin:freeform
+528	m261227_230000_PreserveExistingFormTwigScopes	2026-12-30 09:04:55	2026-12-30 09:04:55	2026-12-30 09:04:55	bd90050f-cea3-4928-b8bb-d99ab08c3712	plugin:freeform
+529	m261227_231000_PreserveExistingPaymentFieldTwig	2026-12-30 09:04:55	2026-12-30 09:04:55	2026-12-30 09:04:55	9a1de836-8055-4a67-adcf-327c92fb6075	plugin:freeform
+530	m261228_150000_PreserveExistingReturnUrlDestinations	2026-12-30 09:04:55	2026-12-30 09:04:55	2026-12-30 09:04:55	90cbaef3-81ea-4f03-ac0f-5e167c279ed0	plugin:freeform
+531	m261229_160000_PreserveExistingExportNotificationTwig	2026-12-30 09:04:55	2026-12-30 09:04:55	2026-12-30 09:04:55	5fc630c4-4dae-409f-b91d-5c7436270b61	plugin:freeform
 58	Install	2019-11-25 23:37:07	2019-11-25 23:37:07	2019-11-25 23:37:07	db7a5acb-baf5-4c36-a6d1-af002be665fd	craft
 59	m150403_183908_migrations_table_changes	2019-11-25 23:37:07	2019-11-25 23:37:07	2019-11-25 23:37:07	9dd4a102-e4c9-4fa4-9bb0-615b4cab9eb1	craft
 6	m180120_140521_CraftUpgrade	2019-11-25 23:37:04	2019-11-25 23:37:04	2019-11-25 23:37:04	80340197-f786-405a-ae5e-84e11e931583	plugin:freeform
@@ -8337,14 +8367,14 @@ COPY public.oauth_refresh_tokens (id, access_token_id, revoked, expires_at) FROM
 --
 
 COPY public.plugins (id, handle, version, "schemaVersion", "installDate", "dateCreated", "dateUpdated", uid) FROM stdin;
-13	seomatic	5.1.25	3.0.13	2019-11-25 23:37:05	2019-11-25 23:37:05	2026-11-30 18:41:50	fbadb504-ab48-4eae-a840-785320fbeb41
+13	seomatic	5.1.26	3.0.13	2019-11-25 23:37:05	2019-11-25 23:37:05	2026-12-30 09:04:54	fbadb504-ab48-4eae-a840-785320fbeb41
 20	oembed	1.3.15	1.0.1	2020-01-15 22:49:53	2020-01-15 22:49:53	2022-03-16 13:38:16	7f74f754-24e9-47df-8b18-04d03daeae17
 21	imager-x	v3.5.5	3.0.0	2021-03-25 00:27:08	2021-03-25 00:27:08	2022-03-07 17:17:55	25481b95-a459-42da-9356-05f36c07e0f9
 22	guide	2.2.1	2.0.0	2021-07-13 16:34:57	2021-07-13 16:34:57	2022-03-16 13:38:16	607b74d2-33c4-4ff2-a8ea-3c33b5d4bc4f
-24	aws-s3	2.3.2	2.0	2022-02-22 18:46:47	2022-02-22 18:46:47	2026-11-05 18:46:09	80c4f551-7a8c-43e3-a815-20457c825a6a
+24	aws-s3	2.4.0	2.0	2022-02-22 18:46:47	2022-02-22 18:46:47	2026-12-30 09:04:53	80c4f551-7a8c-43e3-a815-20457c825a6a
 25	twigpack	5.0.0	1.0.0	2022-03-11 18:48:05	2022-03-11 18:48:05	2025-11-14 20:34:08	d0f7a7d5-8020-45f7-b517-c566877e4648
 26	ckeditor	5.11.2	5.6.0.0	2024-02-05 20:35:46	2024-02-05 20:35:46	2026-12-15 20:50:00	99a71ffe-9fa6-4df2-acd1-993892a1768b
-4	freeform	5.19.9	5.19.8	2019-11-25 23:37:04	2019-11-25 23:37:04	2026-12-15 20:50:02	dbce5e9f-3a16-4ec0-8858-92c770324088
+4	freeform	5.19.14	5.19.24	2019-11-25 23:37:04	2019-11-25 23:37:04	2026-12-30 09:04:55	dbce5e9f-3a16-4ec0-8858-92c770324088
 8	mix	1.5.2	1.0.0	2019-11-25 23:37:05	2019-11-25 23:37:05	2022-03-07 17:17:55	f95bf1e5-00d8-4900-889c-bc07ef956175
 \.
 
@@ -8407,7 +8437,7 @@ ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.6	"italic"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.7	"bulletedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.8	"numberedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.9	"link"
-dateModified	1797367802
+dateModified	1798621495
 elementSources.craft\\elements\\Asset.0.defaultSort.0	"dateCreated"
 elementSources.craft\\elements\\Asset.0.defaultSort.1	"desc"
 elementSources.craft\\elements\\Asset.0.defaultViewMode	""
@@ -11854,7 +11884,7 @@ plugins.ckeditor.schemaVersion	"5.6.0.0"
 plugins.freeform.edition	"lite"
 plugins.freeform.enabled	true
 plugins.freeform.licenseKey	"VKEWWWS910PS87ALDS4HIVX8"
-plugins.freeform.schemaVersion	"5.19.8"
+plugins.freeform.schemaVersion	"5.19.24"
 plugins.freeform.settings.activityMode	"minimal"
 plugins.freeform.settings.ajaxByDefault	"1"
 plugins.freeform.settings.alertNotificationRecipients	""
@@ -14648,7 +14678,7 @@ SELECT pg_catalog.setval('public.info_id_seq', 1, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 515, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 531, true);
 
 
 --
